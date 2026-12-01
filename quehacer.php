@@ -13,7 +13,7 @@
 
     <h1>ENCUESTAS.COM</h1>
     <p>
-        rugwekfhjewjhbgauwrgybarugfuowrguorrufbwrubguwrgwrh
+        En esta encuesta se relaciona a cuanto tiempo pasas en el celular.
     </p>
 
     <form action="encuesta.php" method="POST">
