@@ -1,18 +1,23 @@
 <?php
 require_once "conexion.php";
 session_start();
-
+//Si no exite el contador lo crea en 0
 if (!isset($_SESSION['contador'])) {
     $_SESSION['contador'] = 0;
 }
+//Si en dado caso algo llego al metodo POST
 if ($_SERVER["REQUEST_METHOD"] === "POST")
+    //Checa que el boton sea 'mas' y aumenta el contador
     if(isset($_POST["mas"])) {
-        $_SESSION['contador']++;
+        //Verifica que no sean mas de dos extras, para no haber sobre carga
+        if($_SESSION['contador']<=1){
+            $_SESSION['contador']++;
+        }
     }else{
+        //Si no es el caso, ve si el boton escogido fue  calcular
         if(isset($_POST["calcular"])){
             $preg = trim($_POST["qz"] ?? "");
             $resp = $_POST["res"] ?? [];
-            $id = "null";
 
             if ($preg === "" || !is_array($resp)) {
                 exit("Verifica los datos ingresados.");
