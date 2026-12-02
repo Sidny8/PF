@@ -1,23 +1,39 @@
-<?php
-$servidor = "localhost";
-$baseDatos = "escuela_crud";
-$usuario = "root";
-$password = "123456789";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <Form method="Post" action="">
+        <label for="usuario">Usuario:</label>
+        <input type="text" step="any" name="usuario" id="usuario" autocomplete="off" required>
+        <br><br>
 
-try {
-    $conexion = new PDO(
-        "mysql:host=$servidor;dbname=$baseDatos;charset=utf8mb4",
-        $usuario,
-        $password
-    );
+        <label for="passwor">Passwor:</label>
+        <input type="password" step="any" name="passwor" id="passwor" autocomplete="off" required>
+        <br></br>
 
-    $conexion->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
+        <button type="submit" name="entrar">Entrar</button>
 
-} catch (PDOException $e) {
-    exit("Error al conectar con la base de datos.");
-}
+        <?php 
+            require_once("conexion.php");
+            session_start();
 
-?>
+            if (isset($_POST["entrar"])){
+                $usuario = $_POST["usuario"];
+                $passwor = sha1($_POST["passwor"]);
+
+                if ($usuario == "Cintha" && $passwor == sha1("1234xd")) {
+                    $__SESSION["usuario"]=$usuario;
+                    header("Location: menu.php");
+                } else {
+                    echo "No tienes permiso para entrar";
+                }
+            }
+        ?>
+</form>
+</body>
+</html>
+

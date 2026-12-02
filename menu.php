@@ -16,5 +16,12 @@
     <form action="crud.php" method="POST">
         <button type="submit">Modificador</button>
     </form>
+    <br><br>
+
+    <form action="login.php" method="POST">
+        <button type="submit">Regresar</button>
+    </form>
+    
+
 </body>
 </html>
