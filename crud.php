@@ -19,14 +19,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         //Si no es el caso, ve si el boton escogido fue  calcular
         $preg = trim($_POST["qz"] ?? "");
         $resp = array_map("trim", $_POST["res"] ?? []);
-        if ($preg === "" || !is_array($resp)) {
+        $cate = $_POST["categories"] ?? "";
+        if ($preg === "" || !is_array($resp) || empty($resp) || $cate === "") {
             exit("Verifica los datos ingresados.");
         }
         //Un arreglo de amortiguacion en que se ira comparaando una a una las respuestas, si no es vacia se guarda en el arreglo final
         $amor =[];
         foreach ($resp as $r) {
-            if($r !== "") {
-                $amor[] = $r;
+            if($r !== ""){
+                if(($cate==='Productiva' || $cate === 'No Productiva') && is_numeric($r)){
+                    $amor[] = $r;
+                }else if($cate === 'No Categorizada'){
+                    $amor[] = $r;
+                }else{
+                    echo"FORMATO INCORRECTO";
+                }
             }
         }
         //Volverlo nuevamente el principal arreglo
@@ -35,10 +42,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             exit("Ingresa al menos dos opciones.");
         }
         $resp = json_encode($resp, JSON_UNESCAPED_UNICODE);
-        $algo= agregar($conexion, $preg, $resp);
+        $algo= agregar($conexion, $preg, $resp,$cate);
     }else  if (isset($_POST["eliminar"])){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
-        if (!$id || $id < 1) {
+        if (!$id || $id < 2) {
             exit("ID no válido.");
         }
         eliminar($conexion, $id);
@@ -53,7 +60,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
         $preg = trim($_POST["qz"] ?? "");
         $resp = array_map("trim", $_POST["res"] ?? []);
-        up($conexion,$id, $preg, $resp);
+        $cate = $_POST["categories"] ?? "";
+        up($conexion,$id, $preg, $resp,$cate);
         }
 }
     
@@ -88,6 +96,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         }
         ?>
         <br>
+        <select name="categories" id="opciones">
+            <option value="Productiva">Productiva</option>
+            <option value="No Productiva">No Productiva</option>
+            <option value="No Categorizada">No Categorizada</option>
+        </select>
         <button type = "submit" name = "calcular">Crear</button>
         <br><br>
     </form> 
