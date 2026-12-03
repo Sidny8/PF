@@ -19,9 +19,10 @@
     //Funcion para eliminar la pregunta y sus respuestas
     function eliminar($conexion,$id){
         //Comando para eliminar la pregunta
-        $sql = "DELETE FROM quests WHERE id = ?";
+        $coca=0;
+        $sql = "UPDATE quests SET activa = ? WHERE id = ?";
         $consulta = $conexion->prepare($sql);
-        $consulta->execute([$id]);
+        $consulta->execute([$coca,$id]);
         echo "Pregunta eliminada correctamente.";
     }
 

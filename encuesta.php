@@ -3,7 +3,7 @@
     require_once "funciones.php";
     session_start();
 
-    $sql = "SELECT id, preg, res FROM quests";
+    $sql = "SELECT id, preg, res FROM quests where activa='1'";
     $consulta = $conexion->query($sql);
     $cuest = $consulta->fetchAll(PDO::FETCH_ASSOC);
     function e($valor) {
@@ -13,7 +13,7 @@
 
     if(($_SERVER["REQUEST_METHOD"] === "POST") && isset($_POST["enviar"])) {     
         $user = "userX" . $ul+1; // Se genera un nombre de usuario único basado en el último usuario registrado
-        $passwor = hash('sha256', "passX" . $ul+2); // Se genera una contraseña única basada en el último usuario registrado
+        $passwor = hash('sha1', "passX" . $ul+2); // Se genera una contraseña única basada en el último usuario registrado
         userX($conexion,$user,$passwor);//Se manda para crear al usuaurio como tal
         selec($conexion);//Se manda a ver el usuario mas reciente
 

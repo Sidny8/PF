@@ -45,10 +45,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $algo= agregar($conexion, $preg, $resp,$cate);
     }else  if (isset($_POST["eliminar"])){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
-        if (!$id || $id < 2) {
-            exit("ID no válido.");
-        }
-        eliminar($conexion, $id);
+        if (!$id || $id < 5) {
+            echo "NO VALIDO LA ID";
+        }else{
+            eliminar($conexion, $id);
+            }
     }else if (isset($_POST["sele"])){#Seleccionar los datos requeridos para actualizar
         //Obtener el id requerido
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
