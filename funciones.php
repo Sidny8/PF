@@ -15,6 +15,8 @@
             exit("No fue posible guardar la pregunta.");
         }
     }
+
+    //Funcion para eliminar la pregunta y sus respuestas
     function eliminar($conexion,$id){
         //Comando para eliminar la pregunta
         $sql = "DELETE FROM quests WHERE id = ?";
@@ -23,6 +25,7 @@
         echo "Pregunta eliminada correctamente.";
     }
 
+    //Funcion para seleccionar los datos de la pregunta y respuestas a cambiar
     function sele($conexion,$id){
         //Comando para seleccionar los datos
         $sql = "SELECT preg, res FROM quests WHERE id = ?";
@@ -49,7 +52,8 @@
         echo '<br><button type="submit" name="up">Actualizar</button>';
         echo '</form>';
     }
-
+    
+    //Funcion para actualizar las preguntas y respuestas
     function up($conexion, $id, $preg, $resp){
         if (!$id || $id < 1) {
             exit("ID no válido.");
@@ -75,21 +79,48 @@
             exit("No fue posible actualizar el registro.");
         }
     }
-    /*
-    function vista($conexion){
-        $sql = "SELECT id, preg, res FROM quests";
-        $consulta = $conexion->query($sql);
-        $tabla = $consulta->fetchAll(PDO::FETCH_ASSOC);
-        $amor = json_decode($tabla[0]['res'], true);
-        foreach ($amor as $lista => $r) {
-            echo"<table>
-                <tr>
-                    <td><?php echo htmlspecialchars($r); ?></td>
-                </tr>
-            </table>";
+    //Funcion para agregar usuario automaticamente
+    function userx($conexion,$user,$pass){
+        //Se inserta el usuario con los datos ya establecidos
+        $sql = "INSERT INTO usuarios(nombre,pass) VALUES ( ?, ?)";
+        try {
+            $consulta = $conexion->prepare($sql);
+            $consulta->execute([ $user, $pass]);
+        }catch (PDOException $e) {
+            if ($e->getCode() === "23000") {
+                exit("El usuario ya existe o hay un dato duplicado.");
+            }
+            exit("No fue posible guardar la pregunta.");
         }
-        $tabla=$amor;
-        return $tabla;
+    } 
+    //Funcion para seleccionar el usuario mas reciente
+    function selec($conexion){
+        $sql = "SELECT id FROM usuarios ORDER BY id DESC LIMIT 1";
+        try {
+            $consulta = $conexion->prepare($sql);
+            $consulta->execute();
+            $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+            if ($resultado) {
+                return $_SESSION['idU'] = $resultado['id']; //Se guarda en la sesion el id del usuario mas reciente
+            } else {
+                exit("No se encontró ningún usuario.");
+            }
+        } catch (PDOException $e) {
+            exit("Error al obtener el último usuario.");
+        }
     }
-        */
+    //Funcion para enviar las repsuestas a la base de datos
+    function enviar($conexion, $idQ, $idU, $res){
+        $sql = "INSERT INTO resp (idQ,idU,res) VALUES ( ?, ?, ?)";
+        try {
+            $consulta = $conexion->prepare($sql);
+            $consulta->execute([ $idQ, $idU, $res]);
+        }catch (PDOException $e) {
+            if ($e->getCode() === "23000") {
+                exit($e->getMessage());
+                #exit("Algo paso, el registro ya existe.");
+            }
+            exit("No fue posible enviar las respuestas");
+        }
+    }
 ?>

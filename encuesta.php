@@ -1,0 +1,57 @@
+<?php
+    require_once "conexion.php";
+    require_once "funciones.php";
+    session_start();
+
+    $sql = "SELECT id, preg, res FROM quests";
+    $consulta = $conexion->query($sql);
+    $cuest = $consulta->fetchAll(PDO::FETCH_ASSOC);
+    function e($valor) {
+        return htmlspecialchars((string)$valor, ENT_QUOTES,"UTF-8"
+    );}
+    $ul = selec($conexion); // Obtener el último usuario registrado
+
+    if(($_SERVER["REQUEST_METHOD"] === "POST") && isset($_POST["enviar"])) {     
+        $user = "userX" . $ul+1; // Se genera un nombre de usuario único basado en el último usuario registrado
+        $passwor = hash('sha256', "passX" . $ul+2); // Se genera una contraseña única basada en el último usuario registrado
+        userX($conexion,$user,$passwor);//Se manda para crear al usuaurio como tal
+        selec($conexion);//Se manda a ver el usuario mas reciente
+
+        $idU = $_SESSION['idU']  ?? null; //Te manda el id del usuario mas reciente
+        $amort = array_map("trim", $_POST["res"] ?? []);//toma informacion de res[]
+
+        foreach ($amort as $numP => $res) { //Recorre el arreglo con posicion y valor
+            if ($res !== "") { //Checa que no este vacio
+                enviar($conexion, $numP+1, $idU, $res); //manda los datos.
+            }
+        }
+    }
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENCUESTA</title>
+</head>
+<body>
+    <h1>ENCUESTA</h1>
+    <h2>ñeñeñeñeñeññeconestas la ñeñeñeñee</h2>
+        <form action="" method="POST">
+            <?php foreach ($cuest as $numP => $c): ?>
+                <h3><?= e($c["preg"]) ?> </h3>
+                <?php
+                    $fara = explode(",", $c['res']);
+                    foreach ($fara as $numR => $c):
+                        $mejor=str_replace("[","",trim($fara[$numR]));
+                        $mejor=str_replace("]","",trim($mejor));
+                        $mejor=str_replace('"','',trim($mejor));
+                    ?>
+                        <input type="radio" name="res[<?= $numP ?>]" value="<?= $mejor ?>" required> <?= $mejor ?>
+                    <?php endforeach; ?>
+                <br>
+            <?php endforeach; ?>
+            <button type="submit" name="enviar">Enviar encuesta</button>
+        </form>
+</body>
+</html>
