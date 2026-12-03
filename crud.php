@@ -1,65 +1,62 @@
 <?php
 require_once "conexion.php";
+require_once "funciones.php";
+//Inicia sesion para que el contador funcione
 session_start();
 //Si no exite el contador lo crea en 0
 if (!isset($_SESSION['contador'])) {
     $_SESSION['contador'] = 0;
 }
 //Si en dado caso algo llego al metodo POST
-if ($_SERVER["REQUEST_METHOD"] === "POST")
+if ($_SERVER["REQUEST_METHOD"] === "POST"){
     //Checa que el boton sea 'mas' y aumenta el contador
     if(isset($_POST["mas"])) {
         //Verifica que no sean mas de dos extras, para no haber sobre carga
         if($_SESSION['contador']<=1){
             $_SESSION['contador']++;
         }
-    }else{
+    }else if(isset($_POST["calcular"])){
         //Si no es el caso, ve si el boton escogido fue  calcular
-        if(isset($_POST["calcular"])){
-            $preg = trim($_POST["qz"] ?? "");
-            $resp = $_POST["res"] ?? [];
-
-            if ($preg === "" || !is_array($resp)) {
-                exit("Verifica los datos ingresados.");
+        $preg = trim($_POST["qz"] ?? "");
+        $resp = array_map("trim", $_POST["res"] ?? []);
+        if ($preg === "" || !is_array($resp)) {
+            exit("Verifica los datos ingresados.");
+        }
+        //Un arreglo de amortiguacion en que se ira comparaando una a una las respuestas, si no es vacia se guarda en el arreglo final
+        $amor =[];
+        foreach ($resp as $r) {
+            if($r !== "") {
+                $amor[] = $r;
             }
-            $resp = array_map("trim", $resp);
-            $resp = array_values(array_filter($resp, fn($r) => $r !== ""));
-
-            if (count($resp) < 2) {
-                exit("Ingresa al menos dos opciones.");
-            }
-            $resp = json_encode($resp, JSON_UNESCAPED_UNICODE);
-            $sql = "INSERT INTO quests (preg, res) VALUES ( ?, ?)";
-            try {
-                $consulta = $conexion->prepare($sql);
-                $consulta->execute([ $preg, $resp]);
-                $_SESSION['contador'] = 0;
-                header("Location: encuesta.php");
-                exit;
-            }catch (PDOException $e) {
-             /*exit("Error al guardar: " .
-                    htmlspecialchars($e->getMessage(), ENT_QUOTES, "UTF-8"));
-                    }*/
-                if ($e->getCode() === "23000") {
-                    exit("La pregunta ya existe o hay un dato duplicado.");
-                }
-                exit("No fue posible guardar la pregunta.");
-            }
-        } 
-    }
-
-    if (isset($_POST["eliminar"])){
+        }
+        //Volverlo nuevamente el principal arreglo
+        $resp = $amor;
+        if (count($resp) < 2) {
+            exit("Ingresa al menos dos opciones.");
+        }
+        $resp = json_encode($resp, JSON_UNESCAPED_UNICODE);
+        $algo= agregar($conexion, $preg, $resp);
+    }else  if (isset($_POST["eliminar"])){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
         if (!$id || $id < 1) {
             exit("ID no válido.");
         }
-        $sql = "DELETE FROM quests WHERE id = ?";
-        $consulta = $conexion->prepare($sql);
-        $consulta->execute([$id]);
-        echo "Pregunta eliminada correctamente.";
-        /*header("Location: .php");
-        exit;*/
-    }
+        eliminar($conexion, $id);
+    }else if (isset($_POST["sele"])){#Seleccionar los datos requeridos para actualizar
+        //Obtener el id requerido
+        $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+        if (!$id || $id < 1) {
+            exit("ID no válido.");//En dado caso que no sea valida la id
+        }
+        sele($conexion, $id);
+    } else if (isset($_POST["up"])){
+        $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+        $preg = trim($_POST["qz"] ?? "");
+        $resp = array_map("trim", $_POST["res"] ?? []);
+        up($conexion,$id, $preg, $resp);
+        }
+}
+    
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -95,12 +92,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST")
         <br><br>
     </form> 
     <h2>ELIMINAR PREGUNTA</h2>
-    <form method = "POST" action ="">
+    <form method = "POST" action ="" onsubmit="return confirm('¿Eliminar este estudiante?');">
         <label for = "num1">Ingrese el ID de la pregunta a eliminar:</label>
         <input type = "text"  name = "id" id= "id" required>
         <br><br>
         <button type = "submit" name = "eliminar">Eliminar</button>
     </form>
+
     <h2>Actualizar Pregunta</h2>
+    <form method = "POST" action ="">
+        <label for = "num1">Ingrese el ID de la pregunta a actualizar:</label>
+        <input type = "text"  name = "id" id= "id" required>
+        <br><br>
+        <button type = "submit" name = "sele"  formnovalidate >Buscar</button>
+    </form>
 </body>
 </html>
