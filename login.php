@@ -1,3 +1,8 @@
+<?php
+    session_start();
+    require_once("conexion.php");
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,16 +23,27 @@
         <button type="submit" name="entrar">Entrar</button>
 
         <?php 
-            require_once("conexion.php");
-            session_start();
 
             if (isset($_POST["entrar"])){
                 $usuario = $_POST["usuario"];
                 $passwor = sha1($_POST["passwor"]);
 
                 if ($usuario == "Cintha" && $passwor == sha1("1234xd")) {
-                    $__SESSION["usuario"]=$usuario;
+                    $_SESSION["usuario"]=$usuario;
+                    $_SESSION['autenticado'] = true;
                     header("Location: menu.php");
+                    exit();
+
+                } else {
+                    echo "No tienes permiso para entrar";
+                }
+
+                if ($usuario == "Faril" && $passwor == sha1("xd4321")) {
+                    $_SESSION["usuario"]=$usuario;
+                    $_SESSION['autenticado'] = true;
+                    header("Location: menu.php");
+                    exit();
+
                 } else {
                     echo "No tienes permiso para entrar";
                 }
