@@ -7,18 +7,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Reportes</title>
 </head>
 <body>
     <h1>REPORTES</h1>
+    <label>complet in PHP</label>
+    <br>
     <?php
-        echo "Promedio de horas generales: ".HG($conexion)."<br>";
-        echo "Promedio de horas productivas: ".HP($conexion)."<br>";
-        echo "Promedio de horas no productivas: ".HNP($conexion)."<br>";
+        echo "Promedio de horas generales: ".HG($conexion) ?? '0';
+        echo "Promedio de horas productivas: ".HP($conexion)  ?? '0';
+        echo "Promedio de horas no productivas: ".HNP($conexion) ?? '0';
         echo"<h2>Promedio por grupo de personas</h2>";
-        echo "Promedio de edad (10-15 años): ".EHm($conexion)."<br>";
-        echo "Promedio de edad (16-24 años): ".EH($conexion)."<br>";
-        echo "Promedio de edad (25-40 años): ".EHMy($conexion)."<br>";
+        echo "Promedio de edad (10-15 años): ".EHm($conexion)  ?? '0';
+        echo "Promedio de edad (16-24 años): ".EH($conexion) ?? '0';
+        echo "Promedio de edad (25-40 años): ".EHMy($conexion) ?? '0';
     ?>
 </body>
 </html>

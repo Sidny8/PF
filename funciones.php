@@ -1,22 +1,26 @@
 <?php
     require_once "conexion.php";
+
     function agregar($conexion, $preg, $resp,$cate){
-        $sql = "INSERT INTO quests (preg, res, cate) VALUES ( ?, ?, ?)";
-        try {
-            $consulta = $conexion->prepare($sql);
-            $consulta->execute([ $preg, $resp, $cate]);
-            $cambiar = $consulta->fetch(PDO::FETCH_ASSOC);
-            }
-            
-            $_SESSION['contador'] = 0;
-            //header("Location: crud.php");
-            //exit;
-        }catch (PDOException $e) {
-            if ($e->getCode() === "23000") {
-                exit("La pregunta ya existe o hay un dato duplicado.");
-            }
-            exit("No fue posible guardar la pregunta.");
+        $PG="SELECT COUNT(*) FROM quests WHERE LOWER(TRIM(preg)) = LOWER(TRIM(?))";
+        $PG= $conexion->prepare($PG);
+        $PG->execute([$preg]);  
+        if ($PG->fetchColumn() > 0) {
+            return false; // La pregunta ya existe, no se inserta
+        }else{
+                $sql = "INSERT INTO quests (preg, res, cate) VALUES ( ?, ?, ?)";
+                try {
+                    $consulta = $conexion->prepare($sql);
+                    $consulta->execute([ $preg, $resp, $cate]);
+                    return true;
+                }catch (PDOException $e) {
+                    if ($e->getCode() === "23000") {
+                        exit("La pregunta ya existe o hay un dato duplicado.");
+                    }
+                    exit("No fue posible guardar la pregunta.");
+                }
         }
+    }
 
     //Funcion para eliminar la pregunta y sus respuestas
     function eliminar($conexion,$id){
@@ -25,13 +29,13 @@
         $sql = "UPDATE quests SET activa = ? WHERE id = ?";
         $consulta = $conexion->prepare($sql);
         $consulta->execute([$coca,$id]);
-        echo "Pregunta eliminada correctamente.";
+        return $consulta->rowCount() > 0;
     }
 
     //Funcion para seleccionar los datos de la pregunta y respuestas a cambiar
     function sele($conexion,$id){
         //Comando para seleccionar los datos
-        $sql = "SELECT preg, res, cate FROM quests WHERE id = ?";
+        $sql = "SELECT preg, res, cate, activa FROM quests WHERE id = ?";
         $consulta = $conexion->prepare($sql);
         $consulta->execute([$id]);//Ejecuta la consulta con ese id
         $cambiar = $consulta->fetch(PDO::FETCH_ASSOC);//Guardar los datos en un array
@@ -46,9 +50,12 @@
         
         //Ahora toma la columna de respuestas y la empieza a recorrer para ponerlas en inputs
         $amort = json_decode($cambiar['res'], true);
+        if (!is_array($amort)) {
+            exit("Las opciones guardadas tienen un formato inválido.");
+        }
         foreach ($amort as $lista => $r) {
             echo '<br><label for="res' . $lista . '">Opción ' . ($lista + 1) . ':</label>';
-            echo '<input type="text" name="res[]" id="res' . $lista . '" value="' . htmlspecialchars($r) . '" required>';
+            echo '<input type="text" name="res[]" id="res' . $lista . '" value="' . htmlspecialchars((string)$r, ENT_QUOTES, 'UTF-8') . '" required>';
         }
         $categoria = $cambiar['cate'] ?? '';
         echo "<br><select name='categories' id='opciones'>";
@@ -57,16 +64,21 @@
         echo '<option value="No Categorizada"' . ($categoria === 'No Categorizada' ? ' selected' : '') . '>No Categorizada</option>';
         echo '</select>';
         
+        $estado= $cambiar['activa'];
+        if($estado === 0){
+            echo '<button type="submit" name ="act">Activar pregunta</button>';
+        }
+
         echo '<br><button type="submit" name="up">Actualizar</button>';
         echo '</form>';
     }
 
     //Funcion para actualizar las preguntas y respuestas
-    function up($conexion, $id, $preg, $resp,$cate){
+    function up($conexion, $id, $preg, $resp, $cate, $activa){
         if (!$id || $id < 1) {
             exit("ID no válido.");
         }
-        if ($preg === "" || !is_array($resp)) {
+        if ($preg === "" || !is_array($resp) || count($resp) < 2) {
             exit("Verifica los datos del formulario.");
         }
 
@@ -75,7 +87,11 @@
             exit("La categoría seleccionada no es válida.");
         }
 
-        foreach ($resp as $lista=> $valor) {
+        $act=0;
+        if(isset($_POST["act"])){
+            $act=1;
+        }
+        foreach ($resp as $lista => $valor) {
             if (!is_string($valor)) {
                 exit("Verifica los datos del formulario.");
             }
@@ -89,47 +105,35 @@
                 in_array($cate, ['Productiva', 'No Productiva'], true)
                 && preg_match('/^-?\d+$/D', $valor) !== 1
             ) {
-                echo"FORMATO INCORRECTO";
-            }else{
-
-                $resp[$lista] = $valor;
-                $resp = json_encode($resp, JSON_UNESCAPED_UNICODE);
-                if ($resp === false) {
-                    exit("No fue posible procesar las respuestas.");
-                }
-                $sql = "UPDATE quests SET preg = ?, res = ?, cate = ? WHERE id = ?";
-                try {
-                    $consulta = $conexion->prepare($sql);
-                    $consulta->execute([
-                        $preg,
-                        $resp,
-                        $cate,
-                        $id
-                    ]);
-
-                }catch (PDOException $e) {
-                    if ($e->getCode() === "23000") {
-                        exit("Algo paso, el registro ya existe.");
-                    }
-
-                    exit("No fue posible actualizar el registro.");
-                }
+                exit("Las respuestas de las categorías Productiva y No Productiva deben ser números enteros.");
             }
+            $resp[$lista] = $valor;
+        }
+
+        $respuestasJson = json_encode($resp, JSON_UNESCAPED_UNICODE);
+        if ($respuestasJson === false) {
+            exit("No fue posible procesar las respuestas.");
+        }
+
+        $sql = "UPDATE quests SET preg = ?, res = ?, cate = ? WHERE id = ?";
+        try {
+            $consulta = $conexion->prepare($sql);
+            $consulta->execute([$preg, $respuestasJson, $cate, $id]);
+            return true;
+        } catch (PDOException $e) {
+            if ($e->getCode() === "23000") {
+                exit("Algo paso, el registro ya existe.");
+            }
+            error_log($e->getMessage());
+            exit("No fue posible actualizar el registro.");
         }
     }
     //Funcion para agregar usuario automaticamente
-    function userx($conexion,$user,$pass){
-        //Se inserta el usuario con los datos ya establecidos
+    function userx($conexion, $user, $pass){
         $sql = "INSERT INTO usuarios(nombre,pass) VALUES ( ?, ?)";
-        try {
-            $consulta = $conexion->prepare($sql);
-            $consulta->execute([ $user, $pass]);
-        }catch (PDOException $e) {
-            if ($e->getCode() === "23000") {
-                exit("El usuario ya existe o hay un dato duplicado.");
-            }
-            exit("No fue posible guardar la pregunta.");
-        }
+        $consulta = $conexion->prepare($sql);
+        $consulta->execute([$user, $pass]);
+        return (int)$conexion->lastInsertId();
     } 
     //Funcion para seleccionar el usuario mas reciente
     function selec($conexion){
@@ -141,7 +145,7 @@
             if ($resultado) {
                 return $_SESSION['idU'] = $resultado['id']; //Se guarda en la sesion el id del usuario mas reciente
             } else {
-                exit("No se encontró ningún usuario.");
+                return 0;
             }
         } catch (PDOException $e) {
             exit("Error al obtener el último usuario.");
@@ -150,16 +154,8 @@
     //Funcion para enviar las repsuestas a la base de datos
     function enviar($conexion, $idQ, $idU, $res){
         $sql = "INSERT INTO resp (idQ,idU,res) VALUES ( ?, ?, ?)";
-        try {
-            $consulta = $conexion->prepare($sql);
-            $consulta->execute([ $idQ, $idU, $res]);
-        }catch (PDOException $e) {
-            if ($e->getCode() === "23000") {
-                exit($e->getMessage());
-                #exit("Algo paso, el registro ya existe.");
-            }
-            exit("No fue posible enviar las respuestas");
-        }
+        $consulta = $conexion->prepare($sql);
+        $consulta->execute([$idQ, $idU, $res]);
     }
     //Cantiad de horas en general
     function HG($conexion){

@@ -24,7 +24,7 @@
             if ($res !== "") { //Checa que no este vacio
                 enviar($conexion, $numP+1, $idU, $res); //manda los datos.
             }
-        }
+        } 
     }
 ?>
 <!DOCTYPE html>
@@ -36,21 +36,24 @@
 </head>
 <body>
     <h1>ENCUESTA</h1>
+     <?php if (isset($_GET['enviar'])): ?><p>Respuesta enviada.</p><?php endif; ?>
     <h2>ñeñeñeñeñeññeconestas la ñeñeñeñee</h2>
         <form action="" method="POST">
             <?php foreach ($cuest as $numP => $c): ?>
                 <h3><?= e($c["preg"]) ?> </h3>
+                 <?php if($numP == 0): ?>
+                    <input type="text" name="res[<?= $numP ?>]" pattern ="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+" title="LETRAS, SOLO LETRAS" required>
+                <?php endif; ?>
                 <?php
-                    $fara = explode(",", $c['res']);
-                    foreach ($fara as $numR => $c):
+                    $fara = explode(",", $c['res']);?>
+                    <?php foreach ($fara as $numR => $c):
                         $mejor=str_replace("[","",trim($fara[$numR]));
                         $mejor=str_replace("]","",trim($mejor));
                         $mejor=str_replace('"','',trim($mejor));
-                        if($numP == 0):?>
-                            <input type="text" name="res[<?= $numP ?>]" requided>
-                    <?php else: ?>
-                            <input type="radio" name="res[<?= $numP ?>]" value="<?= $mejor ?>" required> <?= $mejor ?>
-                    <?php endif; ?>
+                    ?>                 
+                    <?php if($numP !== 0): ?>
+                         <input type="radio" name="res[<?= $numP ?>]" value="<?= $mejor ?>" required> <?= $mejor ?>
+                    <?php endif; ?>  
                     <?php endforeach; ?>
                 <br>
             <?php endforeach; ?>
