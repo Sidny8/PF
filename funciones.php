@@ -5,16 +5,18 @@
         try {
             $consulta = $conexion->prepare($sql);
             $consulta->execute([ $preg, $resp, $cate]);
+            $cambiar = $consulta->fetch(PDO::FETCH_ASSOC);
+            }
+            
             $_SESSION['contador'] = 0;
-            header("Location: crud.php");
-            exit;
+            //header("Location: crud.php");
+            //exit;
         }catch (PDOException $e) {
             if ($e->getCode() === "23000") {
                 exit("La pregunta ya existe o hay un dato duplicado.");
             }
             exit("No fue posible guardar la pregunta.");
         }
-    }
 
     //Funcion para eliminar la pregunta y sus respuestas
     function eliminar($conexion,$id){

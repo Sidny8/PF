@@ -46,8 +46,11 @@
                         $mejor=str_replace("[","",trim($fara[$numR]));
                         $mejor=str_replace("]","",trim($mejor));
                         $mejor=str_replace('"','',trim($mejor));
-                    ?>
-                        <input type="radio" name="res[<?= $numP ?>]" value="<?= $mejor ?>" required> <?= $mejor ?>
+                        if($numP == 0):?>
+                            <input type="text" name="res[<?= $numP ?>]" requided>
+                    <?php else: ?>
+                            <input type="radio" name="res[<?= $numP ?>]" value="<?= $mejor ?>" required> <?= $mejor ?>
+                    <?php endif; ?>
                     <?php endforeach; ?>
                 <br>
             <?php endforeach; ?>
