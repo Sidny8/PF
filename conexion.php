@@ -3,6 +3,7 @@ $servidor = "localhost";
 $baseDatos = "encuestas";
 $usuario = "root";
 $password = "root";
+
 try {
     $conexion = new PDO(
         "mysql:host=$servidor;dbname=$baseDatos;charset=utf8mb4",
@@ -18,6 +19,5 @@ try {
 } catch (PDOException $e) {
     exit("Error al conectar con la base de datos.");
 }
-
 
 ?>
