@@ -1,6 +1,15 @@
 <?php
     require_once "conexion.php";
     require_once "funciones.php";
+        session_start();
+        // Verificar si existe una sesión válida
+    if (!isset($_SESSION['autenticado']) ||
+        $_SESSION['autenticado'] !== true) {
+
+        header("Location: login.php");
+        exit();
+
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,5 +31,8 @@
         echo "Promedio de edad (16-24 años): ".(EH($conexion) ? EH($conexion) : '0');
         echo "Promedio de edad (25-40 años): ".(EHMy($conexion) ? EHMy($conexion) : '0');
     ?>
+    <form action="menu.php" method="POST">
+        <button type="submit">Regreso</button>
+    </form>
 </body>
 </html>

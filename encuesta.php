@@ -24,7 +24,9 @@
             if ($res !== "") { //Checa que no este vacio
                 enviar($conexion, $numP+1, $idU, $res); //manda los datos.
             }
-        } 
+        }
+        header("Location: gracias.php");
+        exit; 
     }
 ?>
 <!DOCTYPE html>
@@ -36,7 +38,7 @@
 </head>
 <body>
     <h1>ENCUESTA</h1>
-     <?php if (isset($_GET['enviar'])): ?><p>Respuesta enviada.</p><?php endif; ?>
+     <?php //if (isset($_GET['enviar'])): ?><p>Respuesta enviada.</p><?//php endif; ?>
     <h2>ñeñeñeñeñeññeconestas la ñeñeñeñee</h2>
         <form action="" method="POST">
             <?php foreach ($cuest as $numP => $c): ?>
@@ -58,6 +60,9 @@
                 <br>
             <?php endforeach; ?>
             <button type="submit" name="enviar">Enviar encuesta</button>
+        </form>
+        <form action="quehacer.php" method="POST">
+            <button type="submit">Regreso</button>
         </form>
 </body>
 </html>

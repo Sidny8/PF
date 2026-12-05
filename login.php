@@ -50,6 +50,9 @@
             }
         ?>
 </form>
+    <form action="quehacer.php" method="POST">
+        <button type="submit">Regreso</button>
+    </form>
 </body>
 </html>
 

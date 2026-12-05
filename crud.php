@@ -1,8 +1,15 @@
 <?php
 require_once "conexion.php";
 require_once "funciones.php";
-//Inicia sesion para que el contador funcione
-session_start();
+    session_start();
+    // Verificar si existe una sesión válida
+    if (!isset($_SESSION['autenticado']) ||
+        $_SESSION['autenticado'] !== true) {
+
+        header("Location: login.php");
+        exit();
+
+    }
 //Si no exite el contador lo crea en 0
 if (!isset($_SESSION['contador'])) {
     $_SESSION['contador'] = 0;
@@ -227,6 +234,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <input type = "number"  name = "id" id= "id" required>
         <br><br>
         <button type = "submit" name = "sele"  formnovalidate >Buscar</button>
+    </form>
+    <form action="menu.php" method="POST">
+        <button type="submit">Regreso</button>
     </form>
 </body>
 </html>

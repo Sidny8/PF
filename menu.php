@@ -54,12 +54,10 @@
         <button type="submit" name="cerrar">Cerrar sesión</button>
     </form>
     <br><br>
-
+    <?php /*
     <form action="login.php" method="POST">
         <button type="submit">Regresar</button>
-    </form>
-
-    
-
+    </form>*/
+    ?>
 </body>
 </html>
