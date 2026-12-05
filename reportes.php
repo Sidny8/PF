@@ -14,13 +14,13 @@
     <label>complet in PHP</label>
     <br>
     <?php
-        echo "Promedio de horas generales: ".HG($conexion) ?? '0';
-        echo "Promedio de horas productivas: ".HP($conexion)  ?? '0';
-        echo "Promedio de horas no productivas: ".HNP($conexion) ?? '0';
+        echo "Promedio de horas generales: ".(HG($conexion) ? HG($conexion) : '0');
+        echo "Promedio de horas productivas: ". (HP($conexion) ? HP($conexion) : '0');
+        echo "Promedio de horas no productivas: ".(HNP($conexion) ? HNP($conexion) : '0');
         echo"<h2>Promedio por grupo de personas</h2>";
-        echo "Promedio de edad (10-15 años): ".EHm($conexion)  ?? '0';
-        echo "Promedio de edad (16-24 años): ".EH($conexion) ?? '0';
-        echo "Promedio de edad (25-40 años): ".EHMy($conexion) ?? '0';
+        echo "Promedio de edad (10-15 años): ".(EHm($conexion)  ? EHm($conexion) : '0');
+        echo "Promedio de edad (16-24 años): ".(EH($conexion) ? EH($conexion) : '0');
+        echo "Promedio de edad (25-40 años): ".(EHMy($conexion) ? EHMy($conexion) : '0');
     ?>
 </body>
 </html>
