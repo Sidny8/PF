@@ -38,6 +38,7 @@
                     echo "No tienes permiso para entrar";
                 }
 
+                // la contraseña que usare yo
                 if ($usuario == "Faril" && $passwor == sha1("xd4321")) {
                     $_SESSION["usuario"]=$usuario;
                     $_SESSION['autenticado'] = true;

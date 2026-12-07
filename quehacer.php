@@ -4,21 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Encuestas</title>
+    <link rel="stylesheet" href="style1.css">
 </head>
 <body>
+        <div class="login">
+        <a href="login.php">
+            Admin
+        </a>  
+        </div>
+         
+        <div class="noo">
+        <h1>Encuestas.com</h1>
+        <p>
+           Esta encuesta tiene como objetivo conocer cuánto tiempo 
+           le dedicas a tu teléfono durante el día, qué aplicaciones 
+           utilizas con más frecuencia y si el uso que les das es productivo 
+           o no productivo, para así reflexionar sobre tus hábitos digitales.
+        </p>
 
-    <a href="login.php">
-        Admin
-    </a>
+        <form action="encuesta.php" method="POST">
+            <button type="submit">Ir a Encuesta</button>
+        </form>
 
-    <h1>ENCUESTAS.COM</h1>
-    <p>
-        En esta encuesta se relaciona a cuanto tiempo pasas en el celular.
-    </p>
-
-    <form action="encuesta.php" method="POST">
-        <button type="submit">Ir a Encuesta</button>
-    </form>
-    
+    </div>
 </body>
 </html>

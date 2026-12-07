@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Pacifico&display=swap');
+
+:root{
+    --fondo: #0B132B;
+    --menu: #1C2541;
+    --principal: #60C1E5;
+    --viariable: #005A9C;
+    --letra: #c7f8f2;
+    --distancia: 10px;
+    --font-principal: 'Oswald', sans-serif;
+    --font-titular: 'Pacifico', cursive;
+}
+body{
+  background-color: var(--fondo);
+  font-family: var(--font-principal);
+  color: var(--letra);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+h1,h2{
+  font-family: var(--font-titular); 
+  background-color: var(--menu);
+  font-weight: 400;
+}
+.noo{
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid var(--principal);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.noo p{
+  font-family: var(--font-principal);
+}
+.noo button{
+  background-color: var(--viariable);
+  color:#c7f8f2;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-principal);
+  cursor: pointer;
+}
+.login{
+  position: absolute;
+  top: 10px;
+  right: 15px;
+}
+
+.login a{
+  font-size: 13px;
+  color: #1C2541;
+  text-decoration: none;
+  font-family: var(--font-principal);
+}
+
+.login a:hover{
+  color: var(--letra);
+  text-decoration: underline;
+}
