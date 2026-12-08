@@ -41,6 +41,7 @@ form + form{
 }
 header h1{
   font-family: var(--font-titular);
+  background-color: var(--menu);
   font-size: 45px;
   font-weight: 400;
   margin-bottom: 20px;

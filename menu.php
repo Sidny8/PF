@@ -31,14 +31,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu</title>
+    <link rel="stylesheet" href="style3.css">
 </head>
 <body>
-    <h1>MENU</h1>
+    <div class="menu">
+    <header>
+    <h1>Menú</h1>
 
     <h3>
         Bienvenido:
         <?php echo htmlspecialchars($_SESSION['usuario']); ?>
-    </h3>
+    </h3><header>
 
     <form action="reportes.php" method="POST">
         <button type="submit">Reportes</button>
@@ -59,5 +62,6 @@
         <button type="submit">Regresar</button>
     </form>*/
     ?>
+    </div>
 </body>
 </html>
