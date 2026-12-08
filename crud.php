@@ -153,11 +153,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="abstyle.css" type="text/css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
+    
+
+
     <title>Document</title>
 </head>
 <body>
+    <header>
     <h1>EDITOR DE PREGUNTAS</h1>
-    <label>Aregar, Actualizar, Eliminar</label>
     <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
     <?php if (isset($_GET['actualizada'])): ?><p>Pregunta actualizada.</p><?php endif; ?>
     <?php if (isset($_GET['eliminado'])): ?><p>Pregunta muerta.</p><?php endif; ?>
@@ -165,11 +173,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <?//creado por SAMANTHA, toda la logica de la tabla ?>
     <table border>
         <tr>
-            <th>ID</th>
-            <th>PREGUNTA</th>
-            <th>RESPUESTA</th>
-            <th>CATEGORIA</th>
-            <th>ESTADO</th>
+            <th class='top-tabla'>ID</th>
+            <th class='top-tabla'>PREGUNTA</th>
+            <th class='top-tabla'>RESPUESTA</th>
+            <th class='top-tabla'>CATEGORIA</th>
+            <th class='top-tabla'>ESTADO</th>
         </tr>
         <?php
             $sql = "SELECT id, preg, res, cate, activa FROM quests";
@@ -180,16 +188,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             }
         ?>
         <?php foreach ($cuest as $preguntas): ?>
+        <?php
+        $esActiva = (string) ($preguntas["activa"] ?? "") === "1";
+        $claseFila = $esActiva ? "active-cell" : "notactive-cell";
+        ?>
         <tr>
-            <td><?= e($preguntas["id"]) ?></td>
-            <td><?= e($preguntas["preg"]) ?></td>
-            <td><?= e($preguntas["res"]) ?></td>
-            <td><?= e($preguntas["cate"]) ?></td>
-            <td><?= e($preguntas["activa"]) ?></td>
+            <td class='top-tabla'><?= e($preguntas["id"]) ?></td>
+            <td class='desc-tabla'><?= e($preguntas["preg"]) ?></td>
+            <td class='desc-tabla'><?= e($preguntas["res"]) ?></td>
+            <td class='top-tabla'><?= e($preguntas["cate"]) ?></td>
+            <td class="<?= $claseFila ?>"><?= e($preguntas["activa"]) ?></td>
         </tr>
         <?php endforeach; ?>
     </table>
 
+    </header>
+
+    <div class='add-on'>
     <form method = "POST" action ="">
         <br>
         <label for = "num1">Agregar pregunta:</label>
@@ -220,6 +235,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <button type = "submit" name = "calcular">Crear</button>
         <br><br>
     </form> 
+    </div>
+
+    <div class='delete-on'>
     <h2>ELIMINAR PREGUNTA</h2>
     <form method = "POST" action ="" onsubmit="return confirm('¿Eliminar esta pregunta?');">
         <label for = "num1">Ingrese el ID de la pregunta a eliminar:</label>
@@ -227,7 +245,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <br><br>
         <button type = "submit" name = "eliminar">Eliminar</button>
     </form>
+    </div>
 
+    <div clss='update-on'>
     <h2>Actualizar Pregunta</h2>
     <form method = "POST" action ="">
         <label for = "num1">Ingrese el ID de la pregunta a actualizar:</label>
@@ -238,5 +258,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
+
+    </div>
+     <script src="script.js"></script>
 </body>
 </html>
