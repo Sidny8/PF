@@ -10,6 +10,11 @@
     --font-principal: 'Oswald', sans-serif;
     --font-titular: 'Pacifico', cursive;
 }
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 body{
   background-color: var(--fondo);
   font-family: var(--font-principal);
@@ -32,18 +37,24 @@ h1,h2{
   border: 1px solid var(--principal);
   border-radius: 15px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--distancia);
 }
 .noo p{
   font-family: var(--font-principal);
 }
 .noo button{
   background-color: var(--viariable);
-  color:#c7f8f2;
+  color: var(--letra);
   padding: 12px 25px;
   border: none;
   border-radius: 8px;
   font-family: var(--font-principal);
   cursor: pointer;
+}
+.noo button:hover{
+  background-color: var(--principal);
 }
 .login{
   position: absolute;

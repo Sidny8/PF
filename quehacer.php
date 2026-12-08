@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style1.css">
 </head>
 <body>
-        <div class="login">
+    <div class="login">
         <a href="login.php">
             Admin
         </a>  
