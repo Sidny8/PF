@@ -34,11 +34,7 @@
                     header("Location: menu.php");
                     exit();
 
-                } else {
-                    echo "No tienes permiso para entrar";
-                }
-
-                if ($usuario == "Faril" && $passwor == sha1("xd4321")) {
+                } else if ($usuario == "Faril" && $passwor == sha1("xd4321")) {
                     $_SESSION["usuario"]=$usuario;
                     $_SESSION['autenticado'] = true;
                     header("Location: menu.php");

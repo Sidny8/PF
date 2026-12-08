@@ -116,17 +116,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             }
     }elseif (isset($_POST["eliminar"])){ //Si es que toco el de eliminar
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);//Transforma el id en entero(int)
-        if (!$id || $id < 6) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-            echo"Preguntas DEFAULT, no eliminar";
+        if ($id === false || $id === null) {
+            echo"Eso no es un numero entero";
+        }
+        elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+                echo"Preguntas DEFAULT, no eliminar";
         }else{
             eliminar($conexion,$id);//Se valida, pues se va a ejecutar
         }
     }else if (isset($_POST["sele"]) || isset($_POST['UPmas'])){#Seleccionar los datos requeridos para actualizar
         //Obtener el id requerido
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
-        if (!$id || $id < 6) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-            echo"Preguntas DEFAULT, no actualizar";
-        }else{ 
+        if ($id === false || $id === null) {
+            echo"Eso no es un numero entero";
+        }
+        elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+                echo"Preguntas DEFAULT, no actualizar";
+        }else{
             $idEditar = $_POST['id'] ?? $_POST['sele'];//Tengo miedo de eliminar esta linea
             sele($conexion, $id);//Funciona todo y se va al proceso en cuestion
         }
@@ -141,8 +147,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             echo"Verifica los datos del formulario.";
         }else{
             //te odio resp
-            up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa);
-            header("Location: crud.php?actualizada=1");
+            //up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa);
+            if(up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa)!=true){
+                //echo "SALIO MAL";
+            }else{
+                header("Location: crud.php?actualizada=1");
+            }
         exit;
         }
     }
@@ -159,7 +169,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <h1>EDITOR DE PREGUNTAS</h1>
     <label>Aregar, Actualizar, Eliminar</label>
     <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
-    <?php if (isset($_GET['actualizada'])): ?><p>Pregunta actualizada.</p><?php endif; ?>
+    <?php if (isset($_GET['error'])): ?>
+        <br>
+        <label>Error: No se permiten decimales o hubo un problema al actualizar.</label>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['actualizada'])): ?>
+    <br>
+    <label>¡Registro actualizado correctamente!</label>
+    <?php endif; ?>
     <?php if (isset($_GET['eliminado'])): ?><p>Pregunta muerta.</p><?php endif; ?>
 
     <?//creado por SAMANTHA, toda la logica de la tabla ?>
