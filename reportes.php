@@ -1,6 +1,6 @@
 <?php
     require_once "conexion.php";
-    require_once "funciones.php";
+    require_once "funcionesRe.php";
         session_start();
         // Verificar si existe una sesión válida
     if (!isset($_SESSION['autenticado']) ||
@@ -8,7 +8,19 @@
 
         header("Location: login.php");
         exit();
-
+    }
+    if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["promedio"])){
+        $op1=$_POST["uno"];
+        $op2=$_POST["dos"];
+        $op3=$_POST["tres"];
+        $op4=$_POST["cuatro"];
+        echo "Promedio de su eleccion: ".DOLOR($conexion,$op1,$op2,$op3,$op4);
+    }
+     if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["GENERAL"])){
+        $op1=$_POST["uno"];
+        $op2=$_POST["dos"];
+        $op3=$_POST["tres"];
+        echo "Promedio de su eleccion: ".AUCH($conexion,$op1,$op2,$op3);
     }
 ?>
 <!DOCTYPE html>
@@ -25,17 +37,87 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
 <body>
     <h1>REPORTES</h1>
-    <label>complet in PHP</label>
-    <br>
+    <h2>Valores GENERALES</h2>
     <?php
         echo "Promedio de horas generales: ".(HG($conexion) ? HG($conexion) : '0');
         echo "Promedio de horas productivas: ". (HP($conexion) ? HP($conexion) : '0');
         echo "Promedio de horas no productivas: ".(HNP($conexion) ? HNP($conexion) : '0');
-        echo"<h2>Promedio por grupo de personas</h2>";
+        echo"<h2>Promedio Genreales por grupo de personas</h2>";
         echo "Promedio de edad (10-15 años): ".(EHm($conexion)  ? EHm($conexion) : '0');
         echo "Promedio de edad (16-24 años): ".(EH($conexion) ? EH($conexion) : '0');
         echo "Promedio de edad (25-40 años): ".(EHMy($conexion) ? EHMy($conexion) : '0');
-    ?>
+        echo "Promedio de Genero (Femenino): ".(PM($conexion) ? PM($conexion) : '0');
+        echo "Promedio de Genero (Masculino): ".(PH($conexion) ? PH($conexion) : '0');
+    ?>    
+    <h2>Promedios GENERALES del uso del celcular, detalles</h2>
+    <form method = "POST" action ="">
+        <label>Rango de edad</label>
+        <select name="uno" id="opciones">
+                <option value=""> </option>
+                <option value="10 - 15 años">10 - 15 años</option>
+                <option value="16- 24 años">16 - 24 años</option>
+                <option value="25-40 años">25 - 40 años</option>
+        </select>
+        <br>
+        <label>Genero</label>
+        <select name="dos" id="opciones">
+                <option value=""> </option>
+                <option value="Hombre">Hombre</option>
+                <option value="Mujer">Mujer</option>
+        </select>
+        <br>
+        <label>Escolaridad</label>
+        <select name="tres" id="opciones">
+                <option value=""> </option>
+                <option value="Nula">Nula</option>
+                <option value="Primaria">Primaria</option>
+                <option value="Secundaria">Secundaria</option>
+                <option value="Preparatoria">Preparatoria</option>
+                <option value="Universidad">Universidad</option>
+                <option value="Licenciatura">Licenciatura</option>
+                <option value="Posgrado">Posgrado</option>
+        </select>
+        <br>
+        <button type = "submit" name = "GENERAL">Sacar Promedio Generales a Detalle</button>
+    </form>
+
+
+    <h2>Selector de promedios</h2>
+    <form method = "POST" action ="">
+        <label>Rango de edad</label>
+        <select name="uno" id="opciones">
+                <option value=""> </option>
+                <option value="10 - 15 años">10 - 15 años</option>
+                <option value="16- 24 años">16 - 24 años</option>
+                <option value="25-40 años">25 - 40 años</option>
+        </select>
+        <br>
+        <label>Genero</label>
+        <select name="dos" id="opciones">
+                <option value=""> </option>
+                <option value="Hombre">Hombre</option>
+                <option value="Mujer">Mujer</option>
+        </select>
+        <br>
+        <label>Escolaridad</label>
+        <select name="tres" id="opciones">
+                <option value=""> </option>
+                <option value="Nula">Nula</option>
+                <option value="Primaria">Primaria</option>
+                <option value="Secundaria">Secundaria</option>
+                <option value="Preparatoria">Preparatoria</option>
+                <option value="Universidad">Universidad</option>
+                <option value="Licenciatura">Licenciatura</option>
+                <option value="Posgrado">Posgrado</option>
+        </select>
+        <br>
+        <label>Categoria</label>
+        <select name="cuatro" id="opciones">                
+            <option value="Productiva">Productiva</option>
+            <option value="No Productiva">No Productiva</option>
+        </select>
+        <button type = "submit" name = "promedio">Sacar Promedio</button>
+    </form>
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
