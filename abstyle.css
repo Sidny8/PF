@@ -87,10 +87,57 @@ button {
 }
 
 button:hover{
-  background-color: var(--principal);
+  background-color: var(--Color-principal);
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  width: 85px;
+  margin: 4px;
+  border-radius: 16px;
+  background: var(--Color-menu);
+  height: calc(28vh - 100px);
+}
+.sidebar .sidebar-header {
+  display: flex;
+  position: relative;
+  padding: 25px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar-header .header-logo img {
+  width: 46px;
+  height: 46px;
+  display: block;
+  object-fit: contain;
+  border-radius: 50%;
 }
 
 /* PAGINA Encuesta*/
 
-
 /*PAGINA reportes*/
+
+.first-head{
+  position: absolute;
+  width: 500px;
+  margin-top: -15px;
+  border-radius: 10px;
+  background: var(--Color-menu);
+  height: calc(100vh - 32px);
+  outline: auto;
+  outline-color:var(--Color-principal) ;
+}
+
+.promedio-head{
+text-align: left;
+font-style: initial;
+background-color: var(--Color-menu);
+
+}
+
+h1.promedio-head{
+    background-color: var(--Color-fondo);
+    font-style: initial;
+    text-align: center;
+}

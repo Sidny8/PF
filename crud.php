@@ -74,7 +74,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                     echo"Los datos no son correctos";
                     $IDO=false;
                     break;
-                }//Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
+                }
+
+                //Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
                 $checa = (string) $r;
                 $yes = strlen(count_chars($checa, 3));
                 if($yes === 1){
@@ -88,11 +90,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                     continue;
                 }
                 //Valida que esas dos campos sean numericos si o si verificando a $r con un formato adecuado
-                if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^-?\d+$/D', $r) !== 1) {
+                if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^\d+$/D', $r) !== 1) {
                         echo"DEBEN DE SER NUMEROS, si PUSO PRODUCTIVA O NO PRODUCTIVA";
                     $IDO=false;
                     break;
                 }
+    
                 //Si el forach no se rompio con el breack, significa que el dato paso las validaciones, y entra al amortiguador
                 $amor[] = $r;
                 }
@@ -118,8 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);//Transforma el id en entero(int)
         if ($id === false || $id === null) {
             echo"Eso no es un numero entero";
-        }
-        elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+        }elseif($id<=0){
+            echo "No negativos ni 0";
+        }elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
                 echo"Preguntas DEFAULT, no eliminar";
         }else{
             eliminar($conexion,$id);//Se valida, pues se va a ejecutar
@@ -129,6 +133,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
         if ($id === false || $id === null) {
             echo"Eso no es un numero entero";
+        }elseif($id<=0){
+            echo"No negativos ni 0";
         }
         elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
                 echo"Preguntas DEFAULT, no actualizar";
@@ -164,17 +170,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="abstyle.css" type="text/css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
     
-
-
     <title>Document</title>
 </head>
 <body>
-    <header>
+
+<aside class="sidebar">
+    <header class="sidebar-header">
+      <a href="#" class="header-pfp">
+    <i class="fa fa-github" style="font-size:48px;color:white"></i>
+         <span class="pfp-label"><?php echo htmlspecialchars($_SESSION['usuario']); ?></span>
+      </a>
+    </header>
+  </aside>
+
     <h1>EDITOR DE PREGUNTAS</h1>
     <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
     <?php if (isset($_GET['error'])): ?>
@@ -276,7 +290,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
-
     </div>
      <script src="script.js"></script>
 </body>
