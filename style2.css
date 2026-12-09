@@ -29,7 +29,7 @@ form{
   width: 100%;
   max-width: 600px;
   text-align: center;
-  padding: 30px;
+  padding: 40px;
   border: 1px solid var(--principal);
   border-radius: 15px;
   overflow: hidden;
@@ -54,11 +54,15 @@ button{
   background-color: var(--viariable);
   color: var(--letra);
   font-family: var(--font-principal);
-  padding: 12px 25px; 
+  padding: 12px 80px; 
+  font-size: 18px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
 }
 button:hover{
   background-color: var(--principal);
+}
+input{
+  font-family: var(--font-principal);
 }

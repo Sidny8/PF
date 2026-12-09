@@ -21,11 +21,10 @@
            utilizas con más frecuencia y si el uso que les das es productivo 
            o no productivo, para así reflexionar sobre tus hábitos digitales.
         </p>
-
         <form action="encuesta.php" method="POST">
             <button type="submit">Ir a Encuesta</button>
         </form>
-
+        </div>
     </div>
 </body>
 </html>

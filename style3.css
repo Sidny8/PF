@@ -15,6 +15,8 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+  
 body{
   background-color: var(--fondo);
   color: var(--letra);
@@ -23,7 +25,7 @@ body{
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: center;  
 }
 .menu{
   width: 100%;
@@ -31,17 +33,17 @@ body{
   text-align: center;
   padding: 30px;
   border: 1px solid var(--principal);
-  border-radius: 15px;
+  border-radius: 15px;  
 }
 .menu form{
   border: none;
   padding: 0;
-  margin-top: var(--distancia);
+  margin-top: var(--distancia);  
 }
 h1{
   font-family: var(--font-titular); 
   background-color: var(--menu);
-  font-weight: 400;
+  font-weight: 400; 
 }
 h3{
   font-family: var(--font-principal); 
@@ -52,10 +54,11 @@ button{
   background-color: var(--viariable);
   color: var(--letra);
   font-family: var(--font-principal);
-  padding: 12px 25px; 
+  padding: 12px 120px; 
+  font-size: 20px;
   border: none;
   border-radius: 8px;
-  cursor: pointer;
+  cursor: pointer;  
 }
 button:hover{
   background-color: var(--principal);

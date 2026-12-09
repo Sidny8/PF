@@ -47,7 +47,9 @@ h1,h2{
 .noo button{
   background-color: var(--viariable);
   color: var(--letra);
-  padding: 12px 25px;
+  width: 100%;
+  padding: 12px 35px;
+  font-size: 12px;
   border: none;
   border-radius: 8px;
   font-family: var(--font-principal);
@@ -61,14 +63,12 @@ h1,h2{
   top: 10px;
   right: 15px;
 }
-
 .login a{
   font-size: 13px;
   color: #1C2541;
   text-decoration: none;
   font-family: var(--font-principal);
 }
-
 .login a:hover{
   color: var(--letra);
   text-decoration: underline;
