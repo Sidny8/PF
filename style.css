@@ -5,9 +5,19 @@
 /* SE COMPLEMENTAN COMO HIGHLIGHTS, COLOR RESALTANTES COMO EJEMPLO LINEAS DE TABLAS, BOTONES ETC */
 --Color-principal: #60C1E5 ;
 --Color-viariable: #005A9C;
+
+/* SE COMPLEMENTAN COMO HIGHLIGHTS, COLOR RESALTANTES COMO EJEMPLO LINEAS DE TABLAS, BOTONES ETC */
+--Color-principal: #60C1E5 ;
+--Color-viariable: #005A9C;
+
 /* LETRA*/
 --Letra-color: #c7f8f2;
 --Espacio-distancia: 10px;
 --Font-Principal: font-family: 'Oswald', sans-serif;
 --Font-Titular: font-family: 'Pacifica', sans-serif;
+
+/* VARIABLES DE COLORES DE ERRORES */
+--aceptacion: #15D8B3;
+--noacceptado: #FF407D;
+--noacceptado-variable: #FF0080;
 }

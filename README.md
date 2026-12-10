@@ -14,6 +14,7 @@ DEBERES:
 Samantha: que hacer(?), Iniciar Sesion, Menu
 Cindy: CRUD, Encuesta y Reportes
 
-Abril y Fatima= Ponerse de ACUERDO.
+Abril: Diseño de CRUD, Encuesta y Reportes
+ Fatima: Diseño de que hacer, Iniciar Sesion, Menu
 
 Ramas en proceso de logica.
