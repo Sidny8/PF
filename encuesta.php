@@ -41,10 +41,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="encuesta">
     <h1>ENCUESTA</h1>
-     <?php //if (isset($_GET['enviar'])): ?><p>Respuesta enviada.</p><?//php endif; ?>
-    <h2>ñeñeñeñeñeññeconestas la ñeñeñeñee</h2>
+     <?php //if (isset($_GET['enviar'])): ?><?//php endif; ?>
+    <h2>Esta Encuesta tiene como objetivo conocer el uso del celular</h2>
         <form action="" method="POST">
             <?php foreach ($cuest as $numP => $c): ?>
                 <h3><?= e($c["preg"]) ?> </h3>

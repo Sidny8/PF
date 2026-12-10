@@ -116,8 +116,70 @@ button:hover{
 
 /* PAGINA Encuesta*/
 
-/*PAGINA reportes*/
+.encuesta form[action=""] {
+    width: 45%;
+    margin: auto;
+    padding: 20px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+    text-align: center;
+}
 
+/* Preguntas */
+.encuesta form[action=""] h3 {
+    background-color: var(--Color-fondo);
+    color: var(--Color-principal);
+    border: 1px solid var(--Color-principal);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 15px;
+}
+
+/* Espacio para el nombre */
+.encuesta form[action=""] input[type="text"] {
+    width: 50%;
+    padding: 15px;
+    font-size: 5px;
+    background-color: var(--Color-fondo);
+    color: var(--Letra-color);
+    border: 1px solid var(--Color-principal);
+    border-radius: 5px;
+}
+
+/* Opciones de respuesta */
+.encuesta form[action=""] input[type="radio"] {
+    width: 13px;
+    height: 20px;
+    accent-color: var(--Color-principal);
+    cursor: pointer;
+}
+
+/* boton */
+.encuesta form[action=""] button {
+    text-align: center;
+    background-color: var(--Color-viariable);
+    color: var(--Letra-color);
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    padding: 10px 18px;
+    margin: 8px;
+}
+
+/* efecto de botones*/
+.encuesta form[action=""] button:hover {
+    background-color: var(--Color-principal);
+    cursor: pointer;
+}
+
+/* Boton de regreso */
+.encuesta form[action="quehacer.php"] {
+    text-align: center;
+    margin: 10px;
+}
+
+/*PAGINA reportes*/
 .first-head{
   position: absolute;
   width: 500px;
