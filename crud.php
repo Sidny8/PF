@@ -188,18 +188,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 
         <header>
     <h1 class="titulo">EDITOR DE PREGUNTAS</h1>
-    <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
-    <?php if (isset($_GET['error'])): ?>
-        <br>
-        <label>Error: No se permiten decimales o hubo un problema al actualizar.</label>
-    <?php endif; ?>
+    <?php if (isset($_GET['creada'])){ 
+        mostrarMensajeTemporalYes("Pregunta creada", 3000);} ?>
+    <?php if (isset($_GET['error'])){
+        mostrarMensajeTemporal("No se permiten decimales o hubo un error!", 3000);
+    }?>
 
-    <?php if (isset($_GET['actualizada'])): ?>
-    <br>
-    <label>¡Registro actualizado correctamente!</label>
+    <?php if (isset($_GET['actualizada'])){
+        mostrarMensajeTemporalYes("Pregunta actualizada!", 3000);
+    } ?>
+    <?php if (isset($_GET['eliminado'])){
+         mostrarMensajeTemporalYes("Pregunta eliminada!", 3000);
+    } ?>
+    <?php if (isset($_GET['creada']) || isset($_GET['error']) || isset($_GET['actualizada']) || isset($_GET['eliminado'])): ?>
+    <script>
+        if (window.history.replaceState) {
+            const urlLimpia = window.location.pathname;
+            window.history.replaceState({}, document.title, urlLimpia);
+        }
+    </script>
     <?php endif; ?>
-    <?php if (isset($_GET['eliminado'])): ?><p>Pregunta muerta.</p><?php endif; ?>
-
     <?//creado por SAMANTHA, toda la logica de la tabla ?>
     <table border>
         <tr>
