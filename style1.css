@@ -16,17 +16,62 @@
   box-sizing: border-box;
 }
 body{
-  background-color: var(--fondo);
-  font-family: var(--font-principal);
-  color: var(--letra);
-  min-height: 100vh;
+  font-family: var(--font-titular);
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--letra);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;  
+    position: relative;
+    overflow: hidden;
+}
+/* --- LO NUEVO, PARA LA ESTRUCTURA SEMÁNTICA --- */
+header{
+  background: transparent; /* ya no barra */
+  padding: 0;
+}
+main{
+  flex: 1;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+   width: 100%;
 }
 h1,h2{
   font-family: var(--font-titular); 
-  background-color: var(--menu);
+  background-color: var(--menu); /* vuelve a tu h1 dentro del cuadrito */
   font-weight: 400;
+  border-radius: 10px; /* para que no se vea cuadrado feo dentro del cuadrito */
+}
+footer{
+  background: transparent; /* ya no barra abajo */
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.login{
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  opacity: 0;
+  z-index: 10;
+}
+.login a{
+  font-size: 13px;
+  color: var(--letra);
+  font-family: var(--font-principal);
+}
+.login:hover{
+  opacity: 1; 
+}
+
+.login a:hover{
+  color: var(--principal);
+  text-decoration: underline;
 }
 .noo{
   width: 100%;
@@ -57,19 +102,4 @@ h1,h2{
 }
 .noo button:hover{
   background-color: var(--principal);
-}
-.login{
-  position: absolute;
-  top: 10px;
-  right: 15px;
-}
-.login a{
-  font-size: 13px;
-  color: #1C2541;
-  text-decoration: none;
-  font-family: var(--font-principal);
-}
-.login a:hover{
-  color: var(--letra);
-  text-decoration: underline;
 }

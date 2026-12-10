@@ -40,7 +40,6 @@
     <header>
     <h1>Bienvenida</h1>
     <h3>
-        Bienvenido:
         <?php echo htmlspecialchars($_SESSION['usuario']); ?>
     </h3>
     </header>
@@ -49,7 +48,6 @@
     <form method="POST" action="">
         <button type="submit" name="cerrar">Cerrar sesión</button>
     </form>
-    
     </div>
 </body>
 </html>

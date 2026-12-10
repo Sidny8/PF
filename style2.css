@@ -65,4 +65,5 @@ button:hover{
 }
 input{
   font-family: var(--font-principal);
+  background-color: var(--menu);
 }
