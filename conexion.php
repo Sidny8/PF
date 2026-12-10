@@ -2,7 +2,7 @@
 $servidor = "localhost";
 $baseDatos = "encuestas";
 $usuario = "root";
-$password = "123456789";
+$password = "root";
 
 try {
     $conexion = new PDO(
