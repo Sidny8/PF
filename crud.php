@@ -1,6 +1,8 @@
 <?php
 require_once "conexion.php";
 require_once "funciones.php";
+require_once "desaparecer.php";
+
     session_start();
     // Verificar si existe una sesión válida
     if (!isset($_SESSION['autenticado']) ||
@@ -65,20 +67,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         */
         if (!is_string($preg) || trim($preg) === "" || !is_array($resp) || $yes ===1
             || !in_array($cate, $categorias, true)) {
-            echo"Datos, informacion o caracteres no aceptados";
+            mostrarMensajeTemporal("Datos, informacion o caracteres no aceptados", 3000);
             $IDO=false;
         }else{//Si el caso es adecuado, pasa a ejecutar el resto:
             $amor = [];//Crear el amortiguador, siendo un arrey para almacenar los datos futuros
             foreach ($resp as $r) { //Empieza a recorrer todas las respuestas y ponerlas en una variable temporal
                 if (!is_string($r)) { //Verifica que no sea strings
-                    echo"Los datos no son correctos";
+                   mostrarMensajeTemporal("Los datos no son correctos", 3000);
                     $IDO=false;
                     break;
-                }//Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
+                }
+
+                //Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
                 $checa = (string) $r;
                 $yes = strlen(count_chars($checa, 3));
                 if($yes === 1){
-                    echo"Los datos no son correctos, no repitas";
+                    mostrarMensajeTemporal("Los datos no son correctos, no repitas" , 3000);
                     $IDO=false;
                     break;
                 }
@@ -88,22 +92,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                     continue;
                 }
                 //Valida que esas dos campos sean numericos si o si verificando a $r con un formato adecuado
-                if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^-?\d+$/D', $r) !== 1) {
-                        echo"DEBEN DE SER NUMEROS, si PUSO PRODUCTIVA O NO PRODUCTIVA";
+                if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^\d+$/D', $r) !== 1) {
+                    mostrarMensajeTemporal("DEBEN DE SER NUMEROS, si PUSO PRODUCTIVA O NO PRODUCTIVA", 3000);
                     $IDO=false;
                     break;
                 }
+    
                 //Si el forach no se rompio con el breack, significa que el dato paso las validaciones, y entra al amortiguador
                 $amor[] = $r;
                 }
             }
             if($IDO==true){ //Vuelve a checar si nada fracaso con IDO, que dictaba la integridad del codigo
                 if (count($amor) < 2) { //SI O SI DEBEN DE SER DOS OPCIONES MINIMO, por si no quedo claro en el html
-                    echo"ingrese DOS OPCIONES";
+                mostrarMensajeTemporal("ingrese DOS OPCIONES", 3000);
                 }else{
                     $resJ = json_encode($amor, JSON_UNESCAPED_UNICODE); //Tranformacion de formato
                     if ($resJ === false) { //Si fracaso, asqui lo gritara
-                        echo"No fue posible procesar las opciones.";
+                        mostrarMensajeTemporal ("No fue posible procesar las opciones.", 3000);
                     }else{
                         agregar($conexion, trim($preg), $resJ, $cate); // Con todo listo, se va a agregar
                         $_SESSION['contador'] = 0; // Vacia las sesiones y te lleva a una pagina de cascara
@@ -116,17 +121,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             }
     }elseif (isset($_POST["eliminar"])){ //Si es que toco el de eliminar
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);//Transforma el id en entero(int)
-        if (!$id || $id < 6) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-            echo"Preguntas DEFAULT, no eliminar";
+        if ($id === false || $id === null) {
+            echo "<div class='error'>";
+            mostrarMensajeTemporal("Eso no es un numero entero", 3000);
+            echo "</div>";
+        }elseif($id<=0){
+            echo "<div class='error'>";
+            mostrarMensajeTemporal("No negativos ni 0", 3000);
+            echo "</div>";
+        }elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+                mostrarMensajeTemporal("Preguntas DEFAULT, no eliminar", 3000);
         }else{
             eliminar($conexion,$id);//Se valida, pues se va a ejecutar
         }
     }else if (isset($_POST["sele"]) || isset($_POST['UPmas'])){#Seleccionar los datos requeridos para actualizar
         //Obtener el id requerido
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
-        if (!$id || $id < 6) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-            echo"Preguntas DEFAULT, no actualizar";
-        }else{ 
+        if ($id === false || $id === null) {
+             mostrarMensajeTemporal("Eso no es un numero entero", 3000);
+        }elseif($id<=0){
+            mostrarMensajeTemporal("No negativos ni 0", 3000);
+        }
+        elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+                mostrarMensajeTemporal("Preguntas DEFAULT, no actualizar", 3000);
+        }else{
             $idEditar = $_POST['id'] ?? $_POST['sele'];//Tengo miedo de eliminar esta linea
             sele($conexion, $id);//Funciona todo y se va al proceso en cuestion
         }
@@ -138,11 +156,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $cate = $_POST["categories"] ?? "";
         $activa = $_POST['activa'] ?? null; 
         if (!is_string($preg)) {
-            echo"Verifica los datos del formulario.";
+            mostrarMensajeTemporal("Verifica los datos del formulario.", 3000);
         }else{
             //te odio resp
-            up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa);
-            header("Location: crud.php?actualizada=1");
+            //up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa);
+            if(up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa)!=true){
+                //echo "SALIO MAL";
+            }else{
+                header("Location: crud.php?actualizada=1");
+            }
         exit;
         }
     }
@@ -153,23 +175,47 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="abstyle.css" type="text/css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
+    
     <title>Document</title>
 </head>
 <body>
-    <h1>EDITOR DE PREGUNTAS</h1>
-    <label>Aregar, Actualizar, Eliminar</label>
-    <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
-    <?php if (isset($_GET['actualizada'])): ?><p>Pregunta actualizada.</p><?php endif; ?>
-    <?php if (isset($_GET['eliminado'])): ?><p>Pregunta muerta.</p><?php endif; ?>
 
+        <header>
+    <h1 class="titulo">EDITOR DE PREGUNTAS</h1>
+    <?php if (isset($_GET['creada'])){ 
+        mostrarMensajeTemporalYes("Pregunta creada", 3000);} ?>
+    <?php if (isset($_GET['error'])){
+        mostrarMensajeTemporal("No se permiten decimales o hubo un error!", 3000);
+    }?>
+
+    <?php if (isset($_GET['actualizada'])){
+        mostrarMensajeTemporalYes("Pregunta actualizada!", 3000);
+    } ?>
+    <?php if (isset($_GET['eliminado'])){
+         mostrarMensajeTemporalYes("Pregunta eliminada!", 3000);
+    } ?>
+    <?php if (isset($_GET['creada']) || isset($_GET['error']) || isset($_GET['actualizada']) || isset($_GET['eliminado'])): ?>
+    <script>
+        if (window.history.replaceState) {
+            const urlLimpia = window.location.pathname;
+            window.history.replaceState({}, document.title, urlLimpia);
+        }
+    </script>
+    <?php endif; ?>
     <?//creado por SAMANTHA, toda la logica de la tabla ?>
     <table border>
         <tr>
-            <th>ID</th>
-            <th>PREGUNTA</th>
-            <th>RESPUESTA</th>
-            <th>CATEGORIA</th>
-            <th>ESTADO</th>
+            <th class='top-tabla'>ID</th>
+            <th class='top-tabla'>PREGUNTA</th>
+            <th class='top-tabla'>RESPUESTA</th>
+            <th class='top-tabla'>CATEGORIA</th>
+            <th class='top-tabla'>ESTADO</th>
         </tr>
         <?php
             $sql = "SELECT id, preg, res, cate, activa FROM quests";
@@ -180,22 +226,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             }
         ?>
         <?php foreach ($cuest as $preguntas): ?>
+        <?php
+        $esActiva = (string) ($preguntas["activa"] ?? "") === "1";
+        $claseFila = $esActiva ? "active-cell" : "notactive-cell";
+        ?>
         <tr>
-            <td><?= e($preguntas["id"]) ?></td>
-            <td><?= e($preguntas["preg"]) ?></td>
-            <td><?= e($preguntas["res"]) ?></td>
-            <td><?= e($preguntas["cate"]) ?></td>
-            <td><?= e($preguntas["activa"]) ?></td>
+            <td class='top-tabla'><?= e($preguntas["id"]) ?></td>
+            <td class='desc-tabla'><?= e($preguntas["preg"]) ?></td>
+            <td class='desc-tabla'><?= e($preguntas["res"]) ?></td>
+            <td class='top-tabla'><?= e($preguntas["cate"]) ?></td>
+            <td class="<?= $claseFila ?>"><?= e($preguntas["activa"]) ?></td>
         </tr>
         <?php endforeach; ?>
     </table>
+    </header>
 
+    <div class='add-on'>
     <form method = "POST" action ="">
-        <br>
+        <h2 class="titulo">Agregar Pregunta</h2>
         <label for = "num1">Agregar pregunta:</label>
         <input type="text" title="ALGO NORMAL, pls" name="qz" id="qz" value="<?= htmlspecialchars($_SESSION['amortP'], ENT_QUOTES, 'UTF-8') ?>" required>
-        <br>
-        <h2>Opciones de la pregunta:</h2>
+        <h2 class="titulo">Opciones de la pregunta:</h2>
             <input id="op1" name="res[]" value="<?= htmlspecialchars($_SESSION['amortR'][0] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
             <br><br>
             <input id="op2" name="res[]" value="<?= htmlspecialchars($_SESSION['amortR'][1] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
@@ -220,23 +271,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <button type = "submit" name = "calcular">Crear</button>
         <br><br>
     </form> 
-    <h2>ELIMINAR PREGUNTA</h2>
+    </div>
+
+    <div class='delete-on'>
+    <h2 class="titulo">ELIMINAR PREGUNTA</h2>
     <form method = "POST" action ="" onsubmit="return confirm('¿Eliminar esta pregunta?');">
         <label for = "num1">Ingrese el ID de la pregunta a eliminar:</label>
-        <input type = "number"  name = "id" id= "id" required>
+        <input type = "number"  name = "id" id= "id" required min='0'>
         <br><br>
         <button type = "submit" name = "eliminar">Eliminar</button>
     </form>
+    </div>
 
-    <h2>Actualizar Pregunta</h2>
+    <div class='update-on'>
+    <h2 class="titulo">Actualizar Pregunta</h2>
     <form method = "POST" action ="">
         <label for = "num1">Ingrese el ID de la pregunta a actualizar:</label>
-        <input type = "number"  name = "id" id= "id" required>
+        <input type = "number"  name = "id" id= "id" required min='0'>
         <br><br>
         <button type = "submit" name = "sele"  formnovalidate >Buscar</button>
     </form>
+    </div>
+
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
+
+     <script src="script.js"></script>
 </body>
 </html>
