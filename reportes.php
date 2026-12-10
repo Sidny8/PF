@@ -40,6 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
 <body>
+    <div class="contenedor">
     <aside class="First-Head">  
     <header class="titular"> 
     <h1>REPORTES</h1>
@@ -66,6 +67,7 @@
     </div>
     </aside>
     
+    <div class="tablas-derecha">
     <div class="Tabla-Uno">
     <h2>Promedios GENERALES</h2>
     <form method = "POST" action ="">
@@ -143,12 +145,25 @@
         <button type="submit">Regreso</button>
     </form>
 </div>
+</div>
+</div>
 
 <div class="bar">
 </div>
 
 <div class="bar-two">
 </div>
+
+<script>
+    window.addEventListener("load", () => {
+      const mensaje = document.querySelector(".mensaje");
+      const derecha = document.querySelector(".tablas-derecha");
+
+      if (mensaje && derecha) {
+        derecha.prepend(mensaje);
+      }
+    });
+  </script>
 
 </body>
 </html>

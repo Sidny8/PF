@@ -147,17 +147,42 @@ button:hover{
 /* PAGINA Encuesta*/
 
 /*PAGINA reportes*/
+.contenedor{
+ display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
 
 .First-Head{
-position: absolute;
- width: 30%;
-margin-top: -40px;
-margin-left: 20px;
- padding: 20px;
-background-color: var(--Color-menu);
-  height: calc(100vh - 60px);
+  width: 34%;
+  min-width: 280px;
+  padding: 20px;
+  background-color: var(--Color-menu);
+  border-radius: 10px;
   outline: auto;
-  outline-color:var(--Color-principal) ;
+  outline-color: var(--Color-principal);
+  box-sizing: border-box;
+}
+
+.tablas-derecha{
+ flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin-right: 85px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding-top: 55px;
+  padding-bottom: 40px;
+  gap: 24px;
+
 }
 
 .titular{
@@ -169,6 +194,7 @@ background-color: var(--Color-menu);
     font-size: 20px;
 }
 
+
 .Promedio-head{
 text-align: left;
 font-style: initial;
@@ -176,44 +202,54 @@ background-color: var(--Color-menu);
 }
 
 h2.Promedio-head{
-    background-color: var(--Color-fondo);
-    padding: 10px;
-    margin: 10px;
-    text-align: center;
-    font-style: italic;
+ background-color: var(--Color-fondo);
+ padding: 10px;
+  margin: 10px;
+  text-align: center;
+  font-style: italic;
 }
 
 .promedio-columnaUno{
- background-color: var(--Color-fondo);
-padding: 1px;
- border-radius: 10px;
+background-color: var(--Color-fondo);
+  padding: 1px;
+  border-radius: 10px;
 }
 
 .promedio-columnaDos{
- background-color: var(--Color-fondo);
-padding: 1px;
- border-radius: 10px;
+background-color: var(--Color-fondo);
+  padding: 1px;
+  border-radius: 10px;
 }
 
 .Tabla-Uno{
-    width: 30%;
-    margin: 50px 580px 10px;
-    padding: 20px;
-    background-color: var(--Color-menu);
-    border: 1px solid var(--Color-principal);
-    border-radius: 10px;
+width: 100%;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--Color-menu);
+  border: 1px solid var(--Color-principal);
+  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 
     column-count: 1;
     column-gap:50px;
 }
 
 .Tabla-Dos{
-    width: 30%;
-    margin: 100px 580px 10px;
-    padding: 20px;
-    background-color: var(--Color-menu);
-    border: 1px solid var(--Color-principal);
-    border-radius: 10px;
+width: 100%;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--Color-menu);
+  border: 1px solid var(--Color-principal);
+  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 
     column-count: 1;
     column-gap:90px;
@@ -233,40 +269,70 @@ padding: 1px;
 }
 
 .mensaje{
-    position: inherit;
-    padding: 10px;
-    background-color: var(--Color-menu);
-    border-radius: 10px;
-    border-color: var(--Color-principal);
-    border-style: double;
-    width: 20%;
-    margin: auto;
+align-self: center;
+  width: fit-content;
+  min-width: 260px;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 18px;
+  text-align: center;
+  background-color: var(--Color-menu);
+  border-radius: 10px;
+  border-color: var(--Color-principal);
+  border-style: double;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
 }
 
 .exit{
     text-align: center;
     size-adjust: initial;
     font-size: large;
+    position: relative;
+    z-index: 2;
+    align-self: center;
+  margin-top: 10px;
+  position: relative;
+  z-index: 2;
 }
 
-.bar{
-    position: fixed;
-    height: 120vh;
-    width: 5%;
-    background-color: var(--Color-menu);
-    border-radius: 10px;
-    padding: 10px;
-    margin-left: 1230px;
-    margin-top: -720px;
+.bar {
+position: fixed;
+  top: 0;
+  right: 48px;
+  height: 100vh;
+  width: 24px;
+  background-color: var(--Color-menu);
+  border-radius: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.bar-two{
-    position: fixed;
-    height: 120vh;
-    width: 1px;
-    background-color: var(--Color-menu);
-    border-radius: 10px;
-    padding: 10px;
-    margin-left: 1360px;
-    margin-top: -760px;
+.bar-two {
+position: fixed;
+  top: 0;
+  right: 12px;
+  height: 100vh;
+  width: 14px;
+  background-color: var(--Color-menu);
+  border-radius: 10px;
+  padding: 6px;
+  box-sizing: border-box;
+  z-index: 0;
+  pointer-events: none;
 }
+
+@media (max-width: 900px) {
+  .contenedor-reportes {
+    flex-direction: column;
+  }
+.First-Head,
+    .tablas-derecha {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
