@@ -219,7 +219,7 @@ background-color: var(--Color-menu);
 
 /*PAGINA reportes*/
 .contenedor{
- display: flex;
+display: flex;
   gap: 24px;
   align-items: flex-start;
   padding: 20px;
@@ -227,42 +227,39 @@ background-color: var(--Color-menu);
   width: 100%;
 }
 
-.First-Head{
-  width: 34%;
-  min-width: 280px;
-  padding: 20px;
+.first-Head {
+flex: 0 0 32%;
+height: auto;
+  min-width: 260px;
+  padding: 30px;
+  box-sizing: border-box;
   background-color: var(--Color-menu);
   border-radius: 10px;
-  outline: auto;
   outline-color: var(--Color-principal);
-  box-sizing: border-box;
+  outline-style: ridge;
+  position: static;
 }
 
 
 .tablas-derecha{
- flex: 1;
+flex: 1;
   min-width: 0;
-  width: 100%;
   margin-right: 85px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  padding-top: 55px;
+  padding-bottom: 40px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding-top: 55px;
-  padding-bottom: 40px;
   gap: 24px;
-
 }
 
 .titular{
-    width: 90%;
-    margin: auto;
-    padding: 1px;
-    background-color: var(--Color-fondo);
-    border-radius: 10px;
-    font-size: 20px;
+width: 90%;
+  margin: auto;
+  padding: 1px;
+  background-color: var(--Color-fondo);
+  border-radius: 10px;
+  font-size: 20px;
 }
 
 
@@ -272,12 +269,10 @@ font-style: initial;
 background-color: var(--Color-menu);
 }
 
-h2.Promedio-head{
- background-color: var(--Color-fondo);
- padding: 10px;
-  margin: 10px;
-  text-align: center;
-  font-style: italic;
+h2.Promedio-head {
+  text-align: left;
+  font-style: initial;
+  background-color: var(--Color-menu);
 }
 
 .promedio-columnaUno{
@@ -295,12 +290,11 @@ background-color: var(--Color-fondo);
 .Tabla-Uno{
 width: 100%;
   margin: 0;
-  padding: 20px;
+  padding: 24px 28px;
   background-color: var(--Color-menu);
   border: 1px solid var(--Color-principal);
   border-radius: 10px;
   box-sizing: border-box;
-  padding: 24px 28px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -312,12 +306,11 @@ width: 100%;
 .Tabla-Dos{
 width: 100%;
   margin: 0;
-  padding: 20px;
+  padding: 24px 28px;
   background-color: var(--Color-menu);
   border: 1px solid var(--Color-principal);
   border-radius: 10px;
   box-sizing: border-box;
-  padding: 24px 28px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -357,12 +350,10 @@ align-self: center;
 }
 
 .exit{
-    text-align: center;
-    size-adjust: initial;
-    font-size: large;
-    position: relative;
-    z-index: 2;
-    align-self: center;
+align-self: center;
+  text-align: center;
+  size-adjust: initial;
+  font-size: large;
   margin-top: 10px;
   position: relative;
   z-index: 2;
@@ -397,7 +388,7 @@ position: fixed;
 }
 
 @media (max-width: 900px) {
-  .contenedor-reportes {
+  .contenedor {
     flex-direction: column;
   }
 .First-Head,
