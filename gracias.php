@@ -7,15 +7,24 @@
     <link rel="stylesheet" href="style5.css">
 </head>
 <body>
-    <div class="arriba">
+    <header class="arriba">
+    <figure>
     <img class="imagen2" src="imagenes/lol.png" alt="">
-    </div>
+    </figure>
+    </header>
 
-    <div class="cuadroo">
+    <main class="cuadroo">
+    <header>
     <h1>GRACIAS POR CONTESTAR</h1><br></br>
+    </header>
+    <section>
+    <nav>
     <form action="quehacer.php" method="POST">
         <button type="submit">Regresar a pagina principal</button>
     </form>
-    </div>
+    </nav>
+    </section>
+    </main>
+    <footer></footer>
 </body>
 </html>

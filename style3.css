@@ -33,11 +33,23 @@ body{
   border: 1px solid var(--principal);
   border-radius: 15px;  
 }
-.menu form{
+section{
+  width: 100%;
+}
+nav{
+  border: none;
+  padding: 0;
+}
+nav form{
   border: none;
   padding: 0;
   margin-top: var(--distancia);  
 }
+/*.menu form{
+  border: none;
+  padding: 0;
+  margin-top: var(--distancia);  
+}*/
 h1{
   font-family: var(--font-titular); 
   background-color: var(--menu);
@@ -60,4 +72,10 @@ button{
 }
 button:hover{
   background-color: var(--principal);
+}
+footer{
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  opacity: 0.6;
 }
