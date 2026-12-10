@@ -1,54 +1,67 @@
 <?php
     session_start();
     require_once("conexion.php");
+    require_once("desaparecer.php");
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="style2.css">
 </head>
 <body>
+    <div class="a">
     <Form method="Post" action="">
-        <label for="usuario">Usuario:</label>
-        <input type="text" step="any" name="usuario" id="usuario" autocomplete="off" required>
-        <br><br>
+        <div class="">
+            <header>
+            <h1>Login...</h1>
+            </header>
 
-        <label for="passwor">Passwor:</label>
-        <input type="password" step="any" name="passwor" id="passwor" autocomplete="off" required>
-        <br></br>
+            <div class="b">
+            <label for="usuario">Usuario:</label>
+            <input type="text" step="any" name="usuario" id="usuario" autocomplete="off" required>
+            </div>
+            <br><br>
 
-        <button type="submit" name="entrar">Entrar</button>
+            <div class="c">
+            <label for="passwor">Passwor:</label>
+            <input type="password" step="any" name="passwor" id="passwor" autocomplete="off" required>
+            </div>
+            <br></br>
 
-        <?php 
+            <button type="submit" name="entrar">Entrar</button>
+        
+            <?php 
+                if (isset($_POST["entrar"])){
+                    $usuario = $_POST["usuario"];
+                    $passwor = sha1($_POST["passwor"]);
 
-            if (isset($_POST["entrar"])){
-                $usuario = $_POST["usuario"];
-                $passwor = sha1($_POST["passwor"]);
+                    if ($usuario == "Cintha" && $passwor == sha1("1234xd")) {
+                        $_SESSION["usuario"]=$usuario;
+                        $_SESSION['autenticado'] = true;
+                        header("Location: menu.php");
+                        exit();
 
-                if ($usuario == "Cintha" && $passwor == sha1("1234xd")) {
-                    $_SESSION["usuario"]=$usuario;
-                    $_SESSION['autenticado'] = true;
-                    header("Location: menu.php");
-                    exit();
-
-                } else if ($usuario == "Faril" && $passwor == sha1("xd4321")) {
-                    $_SESSION["usuario"]=$usuario;
-                    $_SESSION['autenticado'] = true;
-                    header("Location: menu.php");
-                    exit();
-
-                } else {
-                    echo "No tienes permiso para entrar";
+                    } else if ($usuario == "Faril" && $passwor == sha1("xd4321")) {
+                        $_SESSION["usuario"]=$usuario;
+                        $_SESSION['autenticado'] = true;
+                        header("Location: menu.php");
+                        exit();
+                        
+                    }else {
+                        mostrarMensajeTemporal("No tienes permiso para entrar", 3000);
+                    }
                 }
-            }
-        ?>
-</form>
-    <form action="quehacer.php" method="POST">
-        <button type="submit">Regreso</button>
+            ?>
+        </div>
     </form>
+        <form action="quehacer.php" method="POST">
+            <button type="submit">Regreso</button>
+        </form>
+  </div>
 </body>
 </html>
 

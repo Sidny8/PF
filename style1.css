@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Pacifico&display=swap');
+
+:root{
+    --fondo: #0B132B;
+    --menu: #1C2541;
+    --principal: #60C1E5;
+    --viariable: #005A9C;
+    --letra: #c7f8f2;
+    --distancia: 10px;
+    --font-principal: 'Oswald', sans-serif;
+    --font-titular: 'Pacifico', cursive;
+}
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  font-family: var(--font-titular);
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--letra);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;  
+    position: relative;
+    overflow: hidden;
+}
+/* --- LO NUEVO, PARA LA ESTRUCTURA SEMÁNTICA --- */
+header{
+  background: transparent; /* ya no barra */
+  padding: 0;
+}
+main{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+   width: 100%;
+}
+h1,h2{
+  font-family: var(--font-titular); 
+  background-color: var(--menu); /* vuelve a tu h1 dentro del cuadrito */
+  font-weight: 400;
+  border-radius: 10px; /* para que no se vea cuadrado feo dentro del cuadrito */
+}
+footer{
+  background: transparent; /* ya no barra abajo */
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.login{
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  opacity: 0;
+  z-index: 10;
+}
+.login a{
+  font-size: 13px;
+  color: var(--letra);
+  font-family: var(--font-principal);
+}
+.login:hover{
+  opacity: 1; 
+}
+
+.login a:hover{
+  color: var(--principal);
+  text-decoration: underline;
+}
+.noo{
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid var(--principal);
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--distancia);
+}
+.noo p{
+  font-family: var(--font-principal);
+}
+.noo button{
+  background-color: var(--viariable);
+  color: var(--letra);
+  width: 100%;
+  padding: 12px 35px;
+  font-size: 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-principal);
+  cursor: pointer;
+}
+.noo button:hover{
+  background-color: var(--principal);
+}
