@@ -74,7 +74,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                     echo"Los datos no son correctos";
                     $IDO=false;
                     break;
-                }//Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
+                }
+
+                //Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
                 $checa = (string) $r;
                 $yes = strlen(count_chars($checa, 3));
                 if($yes === 1){
@@ -88,11 +90,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                     continue;
                 }
                 //Valida que esas dos campos sean numericos si o si verificando a $r con un formato adecuado
-                if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^-?\d+$/D', $r) !== 1) {
+                if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^\d+$/D', $r) !== 1) {
                         echo"DEBEN DE SER NUMEROS, si PUSO PRODUCTIVA O NO PRODUCTIVA";
                     $IDO=false;
                     break;
                 }
+    
                 //Si el forach no se rompio con el breack, significa que el dato paso las validaciones, y entra al amortiguador
                 $amor[] = $r;
                 }
@@ -118,8 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);//Transforma el id en entero(int)
         if ($id === false || $id === null) {
             echo"Eso no es un numero entero";
-        }
-        elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+        }elseif($id<=0){
+            echo "No negativos ni 0";
+        }elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
                 echo"Preguntas DEFAULT, no eliminar";
         }else{
             eliminar($conexion,$id);//Se valida, pues se va a ejecutar
@@ -129,6 +133,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
         if ($id === false || $id === null) {
             echo"Eso no es un numero entero";
+        }elseif($id<=0){
+            echo"No negativos ni 0";
         }
         elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
                 echo"Preguntas DEFAULT, no actualizar";
@@ -163,11 +169,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="abstyle.css" type="text/css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
+    
     <title>Document</title>
 </head>
 <body>
+
+<aside class="sidebar">
+    <header class="sidebar-header">
+      <a href="#" class="header-pfp">
+    <i class="fa fa-github" style="font-size:48px;color:white"></i>
+         <span class="pfp-label"><?php echo htmlspecialchars($_SESSION['usuario']); ?></span>
+      </a>
+    </header>
+  </aside>
+
     <h1>EDITOR DE PREGUNTAS</h1>
-    <label>Aregar, Actualizar, Eliminar</label>
     <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
     <?php if (isset($_GET['error'])): ?>
         <br>
@@ -183,11 +205,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <?//creado por SAMANTHA, toda la logica de la tabla ?>
     <table border>
         <tr>
-            <th>ID</th>
-            <th>PREGUNTA</th>
-            <th>RESPUESTA</th>
-            <th>CATEGORIA</th>
-            <th>ESTADO</th>
+            <th class='top-tabla'>ID</th>
+            <th class='top-tabla'>PREGUNTA</th>
+            <th class='top-tabla'>RESPUESTA</th>
+            <th class='top-tabla'>CATEGORIA</th>
+            <th class='top-tabla'>ESTADO</th>
         </tr>
         <?php
             $sql = "SELECT id, preg, res, cate, activa FROM quests";
@@ -198,16 +220,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             }
         ?>
         <?php foreach ($cuest as $preguntas): ?>
+        <?php
+        $esActiva = (string) ($preguntas["activa"] ?? "") === "1";
+        $claseFila = $esActiva ? "active-cell" : "notactive-cell";
+        ?>
         <tr>
-            <td><?= e($preguntas["id"]) ?></td>
-            <td><?= e($preguntas["preg"]) ?></td>
-            <td><?= e($preguntas["res"]) ?></td>
-            <td><?= e($preguntas["cate"]) ?></td>
-            <td><?= e($preguntas["activa"]) ?></td>
+            <td class='top-tabla'><?= e($preguntas["id"]) ?></td>
+            <td class='desc-tabla'><?= e($preguntas["preg"]) ?></td>
+            <td class='desc-tabla'><?= e($preguntas["res"]) ?></td>
+            <td class='top-tabla'><?= e($preguntas["cate"]) ?></td>
+            <td class="<?= $claseFila ?>"><?= e($preguntas["activa"]) ?></td>
         </tr>
         <?php endforeach; ?>
     </table>
 
+    </header>
+
+    <div class='add-on'>
     <form method = "POST" action ="">
         <br>
         <label for = "num1">Agregar pregunta:</label>
@@ -238,6 +267,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <button type = "submit" name = "calcular">Crear</button>
         <br><br>
     </form> 
+    </div>
+
+    <div class='delete-on'>
     <h2>ELIMINAR PREGUNTA</h2>
     <form method = "POST" action ="" onsubmit="return confirm('¿Eliminar esta pregunta?');">
         <label for = "num1">Ingrese el ID de la pregunta a eliminar:</label>
@@ -245,7 +277,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <br><br>
         <button type = "submit" name = "eliminar">Eliminar</button>
     </form>
+    </div>
 
+    <div clss='update-on'>
     <h2>Actualizar Pregunta</h2>
     <form method = "POST" action ="">
         <label for = "num1">Ingrese el ID de la pregunta a actualizar:</label>
@@ -256,5 +290,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
+    </div>
+     <script src="script.js"></script>
 </body>
 </html>

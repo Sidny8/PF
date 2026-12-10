@@ -134,11 +134,13 @@
     function up($conexion, $id, $preg, $resp, $cate, $activa){
         $er='';
         $IDO=true;
-        if (!$id || $id < 1) {
-            echo"ID no válido.";
-        }else if ($preg === "" || !is_array($resp) || count($resp) < 2) {
-            echo "Verifica los datos del formulario.";
-        }else {
+        if ($id === false || $id === null) {
+            echo"Eso no es un numero entero";
+        }elseif($id<1){
+            echo "No negativos ni 0";
+        }elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
+            echo"Preguntas DEFAULT, no actualizar";
+        }else{
             $categorias = ['Productiva', 'No Productiva', 'No Categorizada'];
             if (!in_array($cate, $categorias, true)) {
                 exit("La categoría seleccionada no es válida.");
@@ -158,7 +160,7 @@
 
             if (
                 in_array($cate, ['Productiva', 'No Productiva'], true)
-                && preg_match('/^-?\d+$/D', $valor) !== 1
+                && preg_match('/^\d+$/D', $valor) !== 1
             ){
                 $er = 'Las respuestas de las categorías Productiva y No Productiva deben ser números enteros.';
                 $IDO=false;
