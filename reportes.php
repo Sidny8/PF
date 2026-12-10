@@ -14,13 +14,17 @@
         $op2=$_POST["dos"];
         $op3=$_POST["tres"];
         $op4=$_POST["cuatro"];
-        echo "Promedio de su eleccion: ".DOLOR($conexion,$op1,$op2,$op3,$op4);
+        echo "<div class='mensaje'>";
+        echo "El PROMEDIO de su eleccion: ".DOLOR($conexion,$op1,$op2,$op3,$op4);
+        echo "</div>";
     }
      if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["GENERAL"])){
         $op1=$_POST["uno"];
         $op2=$_POST["dos"];
         $op3=$_POST["tres"];
-        echo "Promedio de su eleccion: ".AUCH($conexion,$op1,$op2,$op3);
+        echo "<div class='mensaje'>";
+        echo "El PROMEDIO de su eleccion: ".AUCH($conexion,$op1,$op2,$op3);
+        echo "</div>";
     }
 ?>
 <!DOCTYPE html>
@@ -29,38 +33,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes</title>
+    <link rel="stylesheet" href="abstyle.css" type="text/css">
 </head>
-<link rel="stylesheet" href="abstyle.css" type="text/css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
 <body>
     <aside class="First-Head">  
-
     <header class="titular"> 
     <h1>REPORTES</h1>
     </header>
 
     <div class="Promedio-head">
-        
     <h2>Valores GENERALES</h2>
     <?php
+    echo "<div class='promedio-columnaUno'>";
         echo "<h3>Promedio de horas generales: ".(HG($conexion) ? HG($conexion) : '0 </h3>');
         echo "<h3>Promedio de horas productivas: ". (HP($conexion) ? HP($conexion) : '0 </h3>');
         echo "<h3>Promedio de horas no productivas: ".(HNP($conexion) ? HNP($conexion) : '0 </h3>');
+    echo "</div>";
 
         echo"<h2>Promedio Genreales por grupo de personas</h2>";
+    echo "<div class='promedio-columnaDos'>";
         echo "<h3>Promedio de edad (10-15 años): ".(EHm($conexion)  ? EHm($conexion) : '0 </h3>');
         echo "<h3>Promedio de edad (16-24 años): ".(EH($conexion) ? EH($conexion) : '0 </h3>');
         echo "<h3>Promedio de edad (25-40 años): ".(EHMy($conexion) ? EHMy($conexion) : '0 </h3>');
         echo "<h3>Promedio de Genero (Femenino): ".(PM($conexion) ? PM($conexion) : '0 </h3>');
         echo "<h3>Promedio de Genero (Masculino): ".(PH($conexion) ? PH($conexion) : '0 </h3>');
+    echo "</div>";
     ?> 
     </div>
     </aside>
     
-    <h2>Promedios GENERALES del uso del celcular, detalles</h2>
+    <div class="Tabla-Uno">
+    <h2>Promedios GENERALES</h2>
     <form method = "POST" action ="">
         <label>Rango de edad</label>
         <select name="uno" id="opciones">
@@ -91,8 +98,9 @@
         <br>
         <button type = "submit" name = "GENERAL">Sacar Promedio Generales a Detalle</button>
     </form>
+    </div>
 
-
+    <div class="Tabla-Dos">
     <h2>Selector de promedios</h2>
     <form method = "POST" action ="">
         <label>Rango de edad</label>
@@ -129,8 +137,18 @@
         </select>
         <button type = "submit" name = "promedio">Sacar Promedio</button>
     </form>
+</div>
+<div class="exit">
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
+</div>
+
+<div class="bar">
+</div>
+
+<div class="bar-two">
+</div>
+
 </body>
 </html>

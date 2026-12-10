@@ -1,5 +1,6 @@
 <?php
     require_once "conexion.php";
+    require_once "desaparecer.php";
 
     function agregar($conexion, $preg, $resp,$cate){
         $PG="SELECT COUNT(*) FROM quests WHERE LOWER(TRIM(preg)) = LOWER(TRIM(?))";
@@ -30,7 +31,8 @@
         $consulta->execute([$id]);
         $cambiar = $consulta->fetch(PDO::FETCH_ASSOC); 
         if (!$cambiar) {
-            echo("No se encontró la pregunta con ID: $id");//Resulado de que no
+            mostrarMensajeTemporal ("No se encontró la pregunta con ID: $id" , 3000);//Resulado de que no
+
             return 0;
         }else{
             //Comando para eliminar la pregunta
@@ -73,7 +75,9 @@
         $cambiar = $consulta->fetch(PDO::FETCH_ASSOC); //Necesito guardar las cosas seleccionadas
 
         if (!$cambiar) {
-            echo("No se encontró la pregunta con ID: $id");
+
+            mostrarMensajeTemporal("No se encontró la pregunta con ID: $id", 3000);
+
         }else{
             // Los datos de la sesion o en dado caso los de la tabla son agregados a otra 
             $preg= $_SESSION['SEpreg'] ?? $cambiar['preg'];
@@ -83,7 +87,7 @@
             //Ahora es amortt (con dos t), la que llevara la informacion de la columna de respuestas
             $amortt = json_decode($cambiar['res'], true);
             if (!is_array($amortt)) { //Verificar que sea un arreglo
-                echo"Las opciones guardadas tienen un formato inválido.";
+                mostrarMensajeTemporal("Las opciones guardadas tienen un formato inválido.", 3000);
             }else {
                 //Usamos la informacion de sesion, pero si en dado caso no hay nada, entonces usamos la de la base de datos
                 $amort = $_SESSION['SEres'] ?? $amortt;
@@ -93,6 +97,8 @@
                     $amort[] = ''; // Añade un espacio vacio para no a ver problemas con key no definida
                 }
 
+                echo "<div class='update-table'>";
+                echo "ACTULIZANDO PREGUNTA";
                 echo '<form method="POST" action="">';
                 echo '<input type="hidden" name="id" value="' . htmlspecialchars($id) . '">';
                 
@@ -126,6 +132,7 @@
 
                 echo '<br><button type="submit" name="up">Actualizar</button>';
                 echo '</form>';
+                 echo "</div>";
             }
         }
     }
@@ -135,11 +142,11 @@
         $er='';
         $IDO=true;
         if ($id === false || $id === null) {
-            echo"Eso no es un numero entero";
+            mostrarMensajeTemporal("Eso no es un numero entero", 3000);
         }elseif($id<1){
-            echo "No negativos ni 0";
+            mostrarMensajeTemporal("No negativos ni 0", 3000);
         }elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-            echo"Preguntas DEFAULT, no actualizar";
+            mostrarMensajeTemporal("Preguntas DEFAULT, no actualizar", 3000);
         }else{
             $categorias = ['Productiva', 'No Productiva', 'No Categorizada'];
             if (!in_array($cate, $categorias, true)) {
