@@ -1,6 +1,8 @@
 <?php
 require_once "conexion.php";
 require_once "funciones.php";
+require_once "desaparecer.php";
+
     session_start();
     // Verificar si existe una sesión válida
     if (!isset($_SESSION['autenticado']) ||
@@ -65,13 +67,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         */
         if (!is_string($preg) || trim($preg) === "" || !is_array($resp) || $yes ===1
             || !in_array($cate, $categorias, true)) {
-            echo"Datos, informacion o caracteres no aceptados";
+            mostrarMensajeTemporal("Datos, informacion o caracteres no aceptados", 3000);
             $IDO=false;
         }else{//Si el caso es adecuado, pasa a ejecutar el resto:
             $amor = [];//Crear el amortiguador, siendo un arrey para almacenar los datos futuros
             foreach ($resp as $r) { //Empieza a recorrer todas las respuestas y ponerlas en una variable temporal
                 if (!is_string($r)) { //Verifica que no sea strings
-                    echo"Los datos no son correctos";
+                   mostrarMensajeTemporal("Los datos no son correctos", 3000);
                     $IDO=false;
                     break;
                 }
@@ -80,7 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                 $checa = (string) $r;
                 $yes = strlen(count_chars($checa, 3));
                 if($yes === 1){
-                    echo"Los datos no son correctos, no repitas";
+                    mostrarMensajeTemporal("Los datos no son correctos, no repitas" , 3000);
                     $IDO=false;
                     break;
                 }
@@ -91,7 +93,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                 }
                 //Valida que esas dos campos sean numericos si o si verificando a $r con un formato adecuado
                 if (in_array($cate, ['Productiva', 'No Productiva'], true) && preg_match('/^\d+$/D', $r) !== 1) {
-                        echo"DEBEN DE SER NUMEROS, si PUSO PRODUCTIVA O NO PRODUCTIVA";
+                    mostrarMensajeTemporal("DEBEN DE SER NUMEROS, si PUSO PRODUCTIVA O NO PRODUCTIVA", 3000);
                     $IDO=false;
                     break;
                 }
@@ -102,11 +104,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             }
             if($IDO==true){ //Vuelve a checar si nada fracaso con IDO, que dictaba la integridad del codigo
                 if (count($amor) < 2) { //SI O SI DEBEN DE SER DOS OPCIONES MINIMO, por si no quedo claro en el html
-                    echo"ingrese DOS OPCIONES";
+                mostrarMensajeTemporal("ingrese DOS OPCIONES", 3000);
                 }else{
                     $resJ = json_encode($amor, JSON_UNESCAPED_UNICODE); //Tranformacion de formato
                     if ($resJ === false) { //Si fracaso, asqui lo gritara
-                        echo"No fue posible procesar las opciones.";
+                        mostrarMensajeTemporal ("No fue posible procesar las opciones.", 3000);
                     }else{
                         agregar($conexion, trim($preg), $resJ, $cate); // Con todo listo, se va a agregar
                         $_SESSION['contador'] = 0; // Vacia las sesiones y te lleva a una pagina de cascara
@@ -120,11 +122,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     }elseif (isset($_POST["eliminar"])){ //Si es que toco el de eliminar
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);//Transforma el id en entero(int)
         if ($id === false || $id === null) {
-            echo"Eso no es un numero entero";
+            echo "<div class='error'>";
+            mostrarMensajeTemporal("Eso no es un numero entero", 3000);
+            echo "</div>";
         }elseif($id<=0){
-            echo "No negativos ni 0";
+            echo "<div class='error'>";
+            mostrarMensajeTemporal("No negativos ni 0", 3000);
+            echo "</div>";
         }elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-                echo"Preguntas DEFAULT, no eliminar";
+                mostrarMensajeTemporal("Preguntas DEFAULT, no eliminar", 3000);
         }else{
             eliminar($conexion,$id);//Se valida, pues se va a ejecutar
         }
@@ -132,12 +138,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         //Obtener el id requerido
         $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
         if ($id === false || $id === null) {
-            echo"Eso no es un numero entero";
+             mostrarMensajeTemporal("Eso no es un numero entero", 3000);
         }elseif($id<=0){
-            echo"No negativos ni 0";
+            mostrarMensajeTemporal("No negativos ni 0", 3000);
         }
         elseif($id <= 11) {// No es posible elminar id menores a 6, ya que las 5 primeras son defaults
-                echo"Preguntas DEFAULT, no actualizar";
+                mostrarMensajeTemporal("Preguntas DEFAULT, no actualizar", 3000);
         }else{
             $idEditar = $_POST['id'] ?? $_POST['sele'];//Tengo miedo de eliminar esta linea
             sele($conexion, $id);//Funciona todo y se va al proceso en cuestion
@@ -150,7 +156,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $cate = $_POST["categories"] ?? "";
         $activa = $_POST['activa'] ?? null; 
         if (!is_string($preg)) {
-            echo"Verifica los datos del formulario.";
+            mostrarMensajeTemporal("Verifica los datos del formulario.", 3000);
         }else{
             //te odio resp
             //up($conexion, $id, trim($preg), array_values(array_filter($resp)), $cate, $activa);
@@ -180,16 +186,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 </head>
 <body>
 
-<aside class="sidebar">
-    <header class="sidebar-header">
-      <a href="#" class="header-pfp">
-    <i class="fa fa-github" style="font-size:48px;color:white"></i>
-         <span class="pfp-label"><?php echo htmlspecialchars($_SESSION['usuario']); ?></span>
-      </a>
-    </header>
-  </aside>
-
-    <h1>EDITOR DE PREGUNTAS</h1>
+        <header>
+    <h1 class="titulo">EDITOR DE PREGUNTAS</h1>
     <?php if (isset($_GET['creada'])): ?><p>Pregunta creada.</p><?php endif; ?>
     <?php if (isset($_GET['error'])): ?>
         <br>
@@ -233,16 +231,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         </tr>
         <?php endforeach; ?>
     </table>
-
     </header>
 
     <div class='add-on'>
     <form method = "POST" action ="">
-        <br>
+        <h2 class="titulo">Agregar Pregunta</h2>
         <label for = "num1">Agregar pregunta:</label>
         <input type="text" title="ALGO NORMAL, pls" name="qz" id="qz" value="<?= htmlspecialchars($_SESSION['amortP'], ENT_QUOTES, 'UTF-8') ?>" required>
-        <br>
-        <h2>Opciones de la pregunta:</h2>
+        <h2 class="titulo">Opciones de la pregunta:</h2>
             <input id="op1" name="res[]" value="<?= htmlspecialchars($_SESSION['amortR'][0] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
             <br><br>
             <input id="op2" name="res[]" value="<?= htmlspecialchars($_SESSION['amortR'][1] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
@@ -270,27 +266,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     </div>
 
     <div class='delete-on'>
-    <h2>ELIMINAR PREGUNTA</h2>
+    <h2 class="titulo">ELIMINAR PREGUNTA</h2>
     <form method = "POST" action ="" onsubmit="return confirm('¿Eliminar esta pregunta?');">
         <label for = "num1">Ingrese el ID de la pregunta a eliminar:</label>
-        <input type = "number"  name = "id" id= "id" required>
+        <input type = "number"  name = "id" id= "id" required min='0'>
         <br><br>
         <button type = "submit" name = "eliminar">Eliminar</button>
     </form>
     </div>
 
-    <div clss='update-on'>
-    <h2>Actualizar Pregunta</h2>
+    <div class='update-on'>
+    <h2 class="titulo">Actualizar Pregunta</h2>
     <form method = "POST" action ="">
         <label for = "num1">Ingrese el ID de la pregunta a actualizar:</label>
-        <input type = "number"  name = "id" id= "id" required>
+        <input type = "number"  name = "id" id= "id" required min='0'>
         <br><br>
         <button type = "submit" name = "sele"  formnovalidate >Buscar</button>
     </form>
+    </div>
+
     <form action="menu.php" method="POST">
         <button type="submit">Regreso</button>
     </form>
-    </div>
+
      <script src="script.js"></script>
 </body>
 </html>

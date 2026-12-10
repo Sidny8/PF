@@ -26,12 +26,15 @@
     color: #c7f8f2;
 }
 
-h1 , h2 {
-    font-family: 'pacifico', sans-serif;
+/* PAGINA CRUD */
+.titulo{
+    font-family: 'Pacifico',sans-serif;
     background-color: var(--Color-menu);
+    border-radius: 10px;
+    padding: auto;
+    margin: 2px;
 }
 
-/* PAGINA CRUD */
 body{
     text-align: center;
 table{
@@ -81,9 +84,7 @@ button {
     background-color: var(--Color-viariable);
     border-radius: 5px;
     border: none;
-    font-size: 20px;
-    margin: 7px;
-    padding: 5px;
+    padding: -10px;
 }
 
 button:hover{
@@ -91,53 +92,181 @@ button:hover{
   cursor: pointer;
 }
 
-.sidebar {
-  position: fixed;
-  width: 85px;
-  margin: 4px;
-  border-radius: 16px;
-  background: var(--Color-menu);
-  height: calc(28vh - 100px);
+.add-on{
+    width: 30%;
+    margin: auto;
+    padding: 5px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+
+    column-count: 1;
+    margin-left: 170px;
+    margin-top: 10px;
 }
-.sidebar .sidebar-header {
-  display: flex;
-  position: relative;
-  padding: 25px 20px;
-  align-items: center;
-  justify-content: space-between;
+
+
+.delete-on{
+     width: 30%;
+    margin: auto;
+    padding: 5px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+
+    column-count: 1;
+    margin-left: 800px;
+    margin-top: -360px;
 }
-.sidebar-header .header-logo img {
-  width: 46px;
-  height: 46px;
-  display: block;
-  object-fit: contain;
-  border-radius: 50%;
+
+.update-on{
+         width: 30%;
+    margin: auto;
+    padding: 5px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+
+    column-count: 1;
+    margin-left: 800px;
+    margin-top: 40px;
+}
+
+.update-table{
+    position: fixed;
+     width: 30%;
+    margin: auto;
+    padding: 5px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+
+    column-count: 1;
 }
 
 /* PAGINA Encuesta*/
 
 /*PAGINA reportes*/
 
-.first-head{
-  position: absolute;
-  width: 500px;
-  margin-top: -15px;
-  border-radius: 10px;
-  background: var(--Color-menu);
-  height: calc(100vh - 32px);
+.First-Head{
+position: absolute;
+ width: 30%;
+margin-top: -40px;
+margin-left: 20px;
+ padding: 20px;
+background-color: var(--Color-menu);
+  height: calc(100vh - 60px);
   outline: auto;
   outline-color:var(--Color-principal) ;
 }
 
-.promedio-head{
+.titular{
+    width: 90%;
+    margin: auto;
+    padding: 1px;
+    background-color: var(--Color-fondo);
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.Promedio-head{
 text-align: left;
 font-style: initial;
 background-color: var(--Color-menu);
-
 }
 
-h1.promedio-head{
+h2.Promedio-head{
     background-color: var(--Color-fondo);
-    font-style: initial;
+    padding: 10px;
+    margin: 10px;
     text-align: center;
+    font-style: italic;
+}
+
+.promedio-columnaUno{
+ background-color: var(--Color-fondo);
+padding: 1px;
+ border-radius: 10px;
+}
+
+.promedio-columnaDos{
+ background-color: var(--Color-fondo);
+padding: 1px;
+ border-radius: 10px;
+}
+
+.Tabla-Uno{
+    width: 30%;
+    margin: 50px 580px 10px;
+    padding: 20px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+
+    column-count: 1;
+    column-gap:50px;
+}
+
+.Tabla-Dos{
+    width: 30%;
+    margin: 100px 580px 10px;
+    padding: 20px;
+    background-color: var(--Color-menu);
+    border: 1px solid var(--Color-principal);
+    border-radius: 10px;
+
+    column-count: 1;
+    column-gap:90px;
+}
+
+.error{
+    position: inherit;
+    padding: 10px;
+    background-color: var(--Color-menu);
+    border-radius: 10px;
+    border-color: var(--noacceptado-variable);
+    border-style: double;
+    width: 20%;
+    margin: auto;
+    font-weight: bold;
+    color: #FF407D;
+}
+
+.mensaje{
+    position: inherit;
+    padding: 10px;
+    background-color: var(--Color-menu);
+    border-radius: 10px;
+    border-color: var(--Color-principal);
+    border-style: double;
+    width: 20%;
+    margin: auto;
+}
+
+.exit{
+    text-align: center;
+    size-adjust: initial;
+    font-size: large;
+}
+
+.bar{
+    position: fixed;
+    height: 120vh;
+    width: 5%;
+    background-color: var(--Color-menu);
+    border-radius: 10px;
+    padding: 10px;
+    margin-left: 1230px;
+    margin-top: -720px;
+}
+
+.bar-two{
+    position: fixed;
+    height: 120vh;
+    width: 1px;
+    background-color: var(--Color-menu);
+    border-radius: 10px;
+    padding: 10px;
+    margin-left: 1360px;
+    margin-top: -760px;
 }

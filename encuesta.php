@@ -49,7 +49,7 @@
             <?php foreach ($cuest as $numP => $c): ?>
                 <h3><?= e($c["preg"]) ?> </h3>
                  <?php if($numP == 0): ?>
-                    <input type="text" name="res[<?= $numP ?>]" pattern ="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+" title="LETRAS, SOLO LETRAS" required>
+                    <input type="text" name="res[<?= $numP ?>]" pattern ="[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+" title="LETRAS, SOLO LETRAS" required style="font-size: 15px;">
                 <?php endif; ?>
                 <?php
                     $fara = explode(",", $c['res']);?>

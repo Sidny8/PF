@@ -441,7 +441,7 @@
                     $_SESSION['ops'] = $resultado['promedioG'];
                     return $_SESSION['ops'];
                 } else {
-                   return("No se encontró nada.NO DAAAAA");
+                   return("No se encontró datos");
                 }
                 } catch (PDOException $e) {
                     exit("Error en la búsqueda.");
