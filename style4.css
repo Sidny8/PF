@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Pacifico&display=swap');
+
+:root{
+    --fondo: #0B132B;
+    --menu: #1C2541;
+    --principal: #60C1E5;
+    --viariable: #005A9C;
+    --letra: #c7f8f2;
+    --distancia: 10px;
+    --font-principal: 'Oswald', sans-serif;
+    --font-titular: 'Pacifico', cursive;
+}
+body{
+    font-family: var(--font-principal);
+    margin: 0;
+    background-color: var(--fondo);
+}
+a{
+    display: inline-block;
+    position: relative;
+    text-decoration: none;
+    color: var(--letra);
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: var(--letra);
+    transition: all 0.1s ease;
+}
+a:hover{
+    background-color:rgb(96, 193, 229, 0.2) ;
+}
+.header{
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background-color:transparent;
+    width: auto;
+    min-height: 80px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+.header nav{
+    width: auto;
+}
+.header nav > ul{
+    display: flex;
+    list-style: none;
+    justify-content: right;
+    margin: 0;
+    padding: 0;
+}
+.header nav > ul > li{
+    position: relative;
+}
+.header nav a i{
+    font-size: 14px;
+    margin-left: 6px;
+}
+.submenu{
+    position: absolute;
+    top: 100%;
+    background-color: var(--menu);
+    box-shadow: 4px 4px 20px 0px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    max-height: 0;
+    transition: max-height 1s ease;
+    overflow: hidden;
+    left: auto;
+    right: 0;
+    width: 200px;
+    z-index: 10;
+}
+.header nav > ul > li:hover .submenu{
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.submenu.show{
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.submenu ul{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    margin: 0%;
+    list-style: none;
+    width: 100%;
+}
+.submenu ul li a{     
+        display: block;
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+}
+/*  CELULAR */
+@media screen and (max-width: 768px) {
+    .header{
+        min-height: 65px;
+    }
+    .header nav > ul{
+        flex-wrap: wrap;
+    }
+    .submenu{
+        left: auto;
+        right: 0;
+        width: 200px;
+    }
+    .submenu ul li a{
+        text-align: center;
+    }
+    .header nav > ul > li:hover .submenu{
+        max-height: 0;
+    }
+    .header nav > ul > li:hover .submenu.show{
+       max-height: 80vh;
+       overflow-y: auto;
+    }
+}

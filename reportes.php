@@ -154,16 +154,5 @@
 <div class="bar-two">
 </div>
 
-<script>
-    window.addEventListener("load", () => {
-      const mensaje = document.querySelector(".mensaje");
-      const derecha = document.querySelector(".tablas-derecha");
-
-      if (mensaje && derecha) {
-        derecha.prepend(mensaje);
-      }
-    });
-  </script>
-
 </body>
 </html>
