@@ -82,9 +82,17 @@ table{
 button {
     text-align: justify;
     background-color: var(--Color-viariable);
-    border-radius: 5px;
+    border-radius: 8px;
     border: none;
-    padding: -10px;
+    padding: 10px 40px;
+    font-size: 18px;
+  /*color: var(--letra);
+  font-family: var(--font-principal);
+  padding: 12px 80px; 
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;*/
 }
 
 button:hover{
@@ -99,7 +107,6 @@ button:hover{
     background-color: var(--Color-menu);
     border: 1px solid var(--Color-principal);
     border-radius: 10px;
-
     column-count: 1;
     margin-left: 170px;
     margin-top: 10px;
@@ -107,26 +114,24 @@ button:hover{
 
 
 .delete-on{
-     width: 30%;
+    width: 30%;
     margin: auto;
     padding: 5px;
     background-color: var(--Color-menu);
     border: 1px solid var(--Color-principal);
     border-radius: 10px;
-
     column-count: 1;
     margin-left: 800px;
     margin-top: -360px;
 }
 
 .update-on{
-         width: 30%;
+    width: 30%;
     margin: auto;
     padding: 5px;
     background-color: var(--Color-menu);
     border: 1px solid var(--Color-principal);
     border-radius: 10px;
-
     column-count: 1;
     margin-left: 800px;
     margin-top: 40px;
@@ -134,27 +139,27 @@ button:hover{
 
 .update-table{
     position: fixed;
-     width: 30%;
+    width: 30%;
     margin: auto;
     padding: 5px;
     background-color: var(--Color-menu);
     border: 1px solid var(--Color-principal);
     border-radius: 10px;
-
     column-count: 1;
 }
 
 /* PAGINA Encuesta*/
 .encuesta form[action=""] {
-    width: 45%;
+    width: 90%;
+    max-width: 600px;
     margin: auto;
     padding: 20px;
     background-color: var(--Color-menu);
     border: 1px solid var(--Color-principal);
     border-radius: 10px;
     text-align: center;
+    box-sizing: border-box;
 }
-
 /* Preguntas */
 .encuesta form[action=""] h3 {
     background-color: var(--Color-fondo);
@@ -167,13 +172,14 @@ button:hover{
 
 /* Espacio para el nombre */
 .encuesta form[action=""] input[type="text"] {
-    width: 50%;
+    width: 90%;
     padding: 15px;
-    font-size: 5px;
+    font-size: 16px;
     background-color: var(--Color-fondo);
     color: var(--Letra-color);
     border: 1px solid var(--Color-principal);
     border-radius: 5px;
+    box-sizing: border-box;
 }
 
 .First-Head{
@@ -238,8 +244,8 @@ height: auto;
   outline-color: var(--Color-principal);
   outline-style: ridge;
   position: static;
+  outline: auto;  /**/
 }
-
 
 .tablas-derecha{
 flex: 1;
@@ -252,7 +258,6 @@ flex: 1;
   flex-direction: column;
   gap: 24px;
 }
-
 .titular{
 width: 90%;
   margin: auto;
@@ -261,20 +266,16 @@ width: 90%;
   border-radius: 10px;
   font-size: 20px;
 }
-
-
 .Promedio-head{
 text-align: left;
 font-style: initial;
 background-color: var(--Color-menu);
 }
-
 h2.Promedio-head {
   text-align: left;
   font-style: initial;
   background-color: var(--Color-menu);
 }
-
 .promedio-columnaUno{
 background-color: var(--Color-fondo);
   padding: 1px;
@@ -298,7 +299,6 @@ width: 100%;
   display: flex;
   flex-direction: column;
   gap: 18px;
-
     column-count: 1;
     column-gap:50px;
 }
@@ -360,9 +360,8 @@ align-self: center;
 }
 
 .bar {
-position: fixed;
+  position: fixed;
   top: 0;
-  right: 48px;
   height: 100vh;
   width: 24px;
   background-color: var(--Color-menu);
@@ -372,28 +371,112 @@ position: fixed;
   z-index: 0;
   pointer-events: none;
 }
-
-.bar-two {
-position: fixed;
-  top: 0;
-  right: 12px;
-  height: 100vh;
-  width: 14px;
-  background-color: var(--Color-menu);
-  border-radius: 10px;
-  padding: 6px;
-  box-sizing: border-box;
-  z-index: 0;
-  pointer-events: none;
+/* MENÚ - LAPTOP */
+.header{
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
 }
-
+.header nav > ul{
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.header nav > ul > li{
+    position: relative;
+}
+.header nav a{
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+.submenu{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    background: #1C2541;
+    border-radius: 10px;
+    max-height: 0;
+    overflow: hidden;
+    z-index: 10;
+}
+.header nav > ul > li:hover .submenu{
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.submenu.show{
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.submenu ul{
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    margin: 0;
+    list-style: none;
+}
+.submenu ul li a{
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
 @media (max-width: 900px) {
   .contenedor {
     flex-direction: column;
+    padding: 10px;
   }
-.First-Head,
-    .tablas-derecha {
-    width: 100%;
+  .contenedor .First-Head {
+    flex: none;
     min-width: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .tablas-derecha {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .encuesta form[action=""] {
+    width: 95%;
+  }
+  .header {
+    position: absolute;
+    justify-content: center;
+  }
+  .bar {
+    display: none;
+  }
+  .header{
+    position: absolute;
+    top: 5px;
+    right: 10px;
+  }
+  h1.titulo{
+    margin-top: 50px;
+    font-size: 26px;
+  }
+  table{
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+    box-sizing: border-box;
+  }
+  .add-on, .delete-on, .update-on{
+    width: 90%;
+    margin: 10px auto;
+    margin-left: auto;
+    margin-top: 10px;
+    box-sizing: border-box;
+  }
+  .add-on input, .delete-on input, .update-on input{
+    width: 90%;
+    box-sizing: border-box;
   }
 }

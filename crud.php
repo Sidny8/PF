@@ -79,13 +79,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                 }
 
                 //Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
-                $checa = (string) $r;
+                /*$checa = (string) $r;
                 $yes = strlen(count_chars($checa, 3));
                 if($yes === 1){
                     mostrarMensajeTemporal("Los datos no son correctos, no repitas" , 3000);
                     $IDO=false;
                     break;
-                }
+                }*/
                 //En ambos casos anteriores, si entran al if se rompe el forech y por causa no se ejecuta la sentencia, dando un mensaje de error
                 $r = trim($r); //Ignorar los que vacios, si es que por alguna razon hay
                 if ($r === "") {
@@ -175,16 +175,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="abstyle.css" type="text/css">
+<link rel="stylesheet" href="css/abstyle.css" type="text/css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/abstyle.css">
     
     <title>Document</title>
 </head>
 <body>
+
+    <header class="header">
+            <nav>
+                <ul>
+                    <li class="open_submenu">
+                        <a href="#">
+                            Páginas
+                            <i class="fa"></i>
+                        </a>
+                        <div class="submenu">
+                            <ul>
+                                <li><a href="menu.php">Bienvenida</a></li>
+                                <li><a href="reportes.php">Reportes</a></li>
+                                <li><a href="crud.php">Modificador</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+    </header>
+
+
 
         <header>
     <h1 class="titulo">EDITOR DE PREGUNTAS</h1>
@@ -253,7 +276,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
             <br><br>
             <input id="op3" name="res[]" value="<?= htmlspecialchars($_SESSION['amortR'][2] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <br><br>
-        <button type = "submit" name = "mas" formnovalidate> MAS </button>
+        <button type = "submit" name = "mas" formnovalidate> Mas </button>
         <br><br>
         <?php
         for ($k = 1; $k <= $_SESSION['contador']; $k++) {
@@ -293,10 +316,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     </form>
     </div>
 
-    <form action="menu.php" method="POST">
-        <button type="submit">Regreso</button>
-    </form>
 
      <script src="script.js"></script>
+     <footer>crud.php</footer>
 </body>
 </html>

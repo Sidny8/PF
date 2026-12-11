@@ -10,26 +10,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="css/style2.css">
 </head>
 <body>
-    <div class="a">
-    <Form method="Post" action="">
-        <div class="">
+    <main class="a">
+    <section>
+    <form method="Post" action="">
             <header>
             <h1>Login...</h1>
             </header>
 
-            <div class="b">
+            <article class="b">
             <label for="usuario">Usuario:</label>
             <input type="text" step="any" name="usuario" id="usuario" autocomplete="off" required>
-            </div>
+            </article>
             <br><br>
 
-            <div class="c">
+            <article class="c">
             <label for="passwor">Passwor:</label>
             <input type="password" step="any" name="passwor" id="passwor" autocomplete="off" required>
-            </div>
+            </article>
             <br></br>
 
             <button type="submit" name="entrar">Entrar</button>
@@ -56,11 +56,14 @@
                     }
                 }
             ?>
-        </div>
     </form>
+        <nav>
         <form action="quehacer.php" method="POST">
             <button type="submit">Regreso</button>
         </form>
-  </div>
+        </nav>
+    </section>
+    </main>
+    <footer>Login.php</footer>
 </body>
 </html>

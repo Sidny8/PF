@@ -16,17 +16,17 @@
   box-sizing: border-box;
 }
 body{
-    font-family: var(--font-titular);
-    margin: 0;
-    background-color: var(--fondo);
-    color: var(--letra);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;  
-    position: relative;
-    overflow: hidden;
+  font-family: var(--font-principal);
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--letra);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;  
+  position: relative;
+  overflow: hidden;
 }
 .cuadroo{
   width: 100%;
@@ -35,7 +35,17 @@ body{
   padding: 30px;
   border: 1px solid var(--principal);
   border-radius: 15px; 
-  
+}
+section{
+  width: 100%;
+}
+nav{
+  border: none;
+  padding: 0;
+}
+nav form{
+  border: none;
+  padding: 0;
 }
 h1{
   font-family: var(--font-titular); 
@@ -66,4 +76,11 @@ button:hover{
     width: 160px; 
     height: auto;
     border-radius: 10px;
+}
+footer{
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 40px;
 }
