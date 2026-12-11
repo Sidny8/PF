@@ -14,6 +14,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+
+    background-color: var(--Color-fondo);
+    font-family: 'Oswald', sans-serif;
+    color: #c7f8f2;
+
 }
 body{
   background-color: var(--fondo);
@@ -25,6 +30,16 @@ body{
   justify-content: center;
   align-items: center;
 }
+main{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+section{
+  width: 100%;
+  max-width: 600px;
+}
 form{
   width: 100%;
   max-width: 600px;
@@ -34,11 +49,21 @@ form{
   border-radius: 15px;
   overflow: hidden;
 }
-form + form{
+nav{
   border: none;
   padding: 0;
   margin-top: 10px;
+  text-align: center;
 }
+nav form{
+  border:none;
+  padding: 0;
+}
+/*form + form{
+  border: none;
+  padding: 0;
+  margin-top: 10px;
+}*/
 header h1{
   font-family: var(--font-titular);
   background-color: var(--menu);
@@ -66,4 +91,12 @@ button:hover{
 input{
   font-family: var(--font-principal);
   background-color: var(--menu);
+  color: var(--letra);
+}
+footer{
+  background: transparent; 
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  opacity: 0.6;
 }

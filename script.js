@@ -33,3 +33,12 @@ if (valor === "1") {
 } else if (valor === "0") {
   fila.classList.add("notactive-cell");
 }
+
+const img = document.querySelector("#fadingImage .imagen3");
+
+let visible = true;
+
+setInterval(() => {
+  visible = !visible;
+  img.style.opacity = visible ? "1" : "0";
+}, 2000);
