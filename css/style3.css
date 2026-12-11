@@ -74,6 +74,16 @@ button{
 button:hover{
   background-color: var(--principal);
 }
+
+.imagen3 {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+.imagen3.oculto {
+  opacity: 0;
+}
+
 footer{
   background: transparent;
   text-align: center;

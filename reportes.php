@@ -43,23 +43,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
 <body>
     <header class="header">
-        <nav>
-            <ul>
-                <li class="open_submenu">
-                    <a href="#">
-                        Páginas
-                        <i class="fa"></i>
-                    </a>
-                    <div class="submenu">
-                        <ul>
-                            <li><a href="menu.php">Bienvenida</a></li>
-                            <li><a href="reportes.php">Reportes</a></li>
-                            <li><a href="crud.php">Modificador</a></li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
-        </nav>
+            <nav>
+                <ul>
+                    <li class="open_submenu">
+                        <a href="#">
+                            Páginas
+                            <i class="fa"></i>
+                        </a>
+                        <div class="submenu">
+                            <ul>
+                                <li><a href="menu.php"> 🏠| Bienvenida</a></li>
+                                <li><a href="reportes.php">📄| Reportes</a></li>
+                                <li><a href="crud.php">⚙️| Modificador</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
     </header>
     <div class="contenedor">
     <aside class="First-Head"style="margin-top: 80px;">
@@ -162,6 +162,17 @@
     </form>
 </div>
 
+
+<div class="pie-chart">
+<div class="pie"></div>
+<ul class="leyenda">
+ <li class="texto1"><span style="color: #f59e0b;">•</span> preparatoria 15% </li>
+ <li class="texto2"><span style="color: #4f46e5;">•</span> primera 40% </li>
+ <li class="texto3"><span style="color: #10b981;">•</span> Universidad 20% </li>
+ <li class="texto4"><span style="color: #0ea5e9;">•</span> secundaria 20%</li>
+ <li class="texto5"><span style="color: #ef4444;">•</span> licenciatura 5% </li>
+</ul>
+</div>
 
 <script>
     window.addEventListener("load", () => {

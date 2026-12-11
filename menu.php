@@ -49,6 +49,13 @@
         <button type="submit" name="cerrar">Cerrar sesión</button>
     </form>
     </div>
+
+<div id="fadingImage" class="image-styled">
+  <img class="imagen3" src="imagenes/Gear.gif" width="300px" alt="">
+</div>
     <footer>Bienvenida.php</footer>
+
+     <script src="script.js"></script>
+
 </body>
 </html>

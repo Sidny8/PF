@@ -197,9 +197,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                         </a>
                         <div class="submenu">
                             <ul>
-                                <li><a href="menu.php">Bienvenida</a></li>
-                                <li><a href="reportes.php">Reportes</a></li>
-                                <li><a href="crud.php">Modificador</a></li>
+                                <li><a href="menu.php"> 🏠| Bienvenida</a></li>
+                                <li><a href="reportes.php">📄| Reportes</a></li>
+                                <li><a href="crud.php">⚙️| Modificador</a></li>
                             </ul>
                         </div>
                     </li>
