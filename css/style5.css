@@ -16,22 +16,25 @@
   box-sizing: border-box;
 }
 body{
+  font-family: var(--font-principal);
+  margin: 0;
   background-color: var(--fondo);
   color: var(--letra);
-  font-family: var(--font-principal);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;  
+  position: relative;
+  overflow: hidden;
 }
-.menu{
+.cuadroo{
   width: 100%;
   max-width: 600px;
   text-align: center;
   padding: 30px;
   border: 1px solid var(--principal);
-  border-radius: 15px;  
+  border-radius: 15px; 
 }
 section{
   width: 100%;
@@ -43,20 +46,9 @@ nav{
 nav form{
   border: none;
   padding: 0;
-  margin-top: var(--distancia);  
 }
-/*.menu form{
-  border: none;
-  padding: 0;
-  margin-top: var(--distancia);  
-}*/
 h1{
   font-family: var(--font-titular); 
-  background-color: var(--menu);
-  font-weight: 400; 
-}
-h3{
-  font-family: var(--font-principal); 
   background-color: var(--menu);
   font-weight: 400;
 }
@@ -64,7 +56,7 @@ button{
   background-color: var(--viariable);
   color: var(--letra);
   font-family: var(--font-principal);
-  padding: 12px 120px; 
+  padding: 12px 60px; 
   font-size: 20px;
   border: none;
   border-radius: 8px;
@@ -73,9 +65,22 @@ button{
 button:hover{
   background-color: var(--principal);
 }
+/*imágen*/
+.arriba{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.arriba img{
+    width: 160px; 
+    height: auto;
+    border-radius: 10px;
+}
 footer{
   text-align: center;
   padding: 10px;
   font-size: 12px;
   opacity: 0.6;
+  margin-top: 40px;
 }

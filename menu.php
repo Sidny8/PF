@@ -31,8 +31,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu</title>
-    <link rel="stylesheet" href="style3.css">
-    <link rel="stylesheet" href="style4.css">
+    <link rel="stylesheet" href="css/style3.css">
+    <link rel="stylesheet" href="css/style4.css">
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -49,5 +49,6 @@
         <button type="submit" name="cerrar">Cerrar sesión</button>
     </form>
     </div>
+    <footer>Bienvenida.php</footer>
 </body>
 </html>

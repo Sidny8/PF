@@ -23,73 +23,62 @@ body{
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: center;  
 }
-main{
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-section{
-  width: 100%;
-  max-width: 600px;
-}
-form{
+.menu{
   width: 100%;
   max-width: 600px;
   text-align: center;
-  padding: 40px;
+  padding: 30px;
   border: 1px solid var(--principal);
-  border-radius: 15px;
-  overflow: hidden;
+  border-radius: 15px;  
+  margin: 0 auto;
+}
+section{
+  width: 100%;
 }
 nav{
   border: none;
   padding: 0;
-  margin-top: 10px;
-  text-align: center;
 }
 nav form{
-  border:none;
-  padding: 0;
-}
-/*form + form{
   border: none;
   padding: 0;
-  margin-top: 10px;
-}*/
-header h1{
-  font-family: var(--font-titular);
-  background-color: var(--menu);
-  font-size: 45px;
-  font-weight: 400;
-  margin-bottom: 20px;
+  margin-top: var(--distancia);  
 }
-p{
-  font-size: 18px;
-  line-height: 1.6;
+/*.menu form{
+  border: none;
+  padding: 0;
+  margin-top: var(--distancia);  
+}*/
+h1{
+  font-family: var(--font-titular); 
+  background-color: var(--menu);
+  font-weight: 400; 
+}
+h3{
+  font-family: var(--font-principal); 
+  background-color: var(--menu);
+  font-weight: 400;
 }
 button{
   background-color: var(--viariable);
   color: var(--letra);
   font-family: var(--font-principal);
-  padding: 12px 80px; 
-  font-size: 18px;
+  padding: 12px 120px; 
+  font-size: 20px;
   border: none;
   border-radius: 8px;
-  cursor: pointer;
+  cursor: pointer;  
 }
 button:hover{
   background-color: var(--principal);
 }
-input{
-  font-family: var(--font-principal);
-  background-color: var(--menu);
-}
 footer{
+  background: transparent;
   text-align: center;
   padding: 10px;
   font-size: 12px;
   opacity: 0.6;
+  margin-top: 40px;
 }

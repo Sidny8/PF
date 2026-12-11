@@ -14,70 +14,87 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+
+    background-color: var(--Color-fondo);
+    font-family: 'Oswald', sans-serif;
+    color: #c7f8f2;
+
 }
 body{
-  font-family: var(--font-titular);
-  margin: 0;
   background-color: var(--fondo);
   color: var(--letra);
+  font-family: var(--font-principal);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;  
-  position: relative;
-  overflow: hidden;
+  align-items: center;
 }
-.cuadroo{
+main{
   width: 100%;
-  max-width: 600px;
-  text-align: center;
-  padding: 30px;
-  border: 1px solid var(--principal);
-  border-radius: 15px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 section{
   width: 100%;
+  max-width: 600px;
+}
+form{
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: 40px;
+  border: 1px solid var(--principal);
+  border-radius: 15px;
+  overflow: hidden;
 }
 nav{
   border: none;
   padding: 0;
+  margin-top: 10px;
+  text-align: center;
 }
 nav form{
-  border: none;
+  border:none;
   padding: 0;
 }
-h1{
-  font-family: var(--font-titular); 
+/*form + form{
+  border: none;
+  padding: 0;
+  margin-top: 10px;
+}*/
+header h1{
+  font-family: var(--font-titular);
   background-color: var(--menu);
+  font-size: 45px;
   font-weight: 400;
+  margin-bottom: 20px;
+}
+p{
+  font-size: 18px;
+  line-height: 1.6;
 }
 button{
   background-color: var(--viariable);
   color: var(--letra);
   font-family: var(--font-principal);
-  padding: 12px 60px; 
-  font-size: 20px;
+  padding: 12px 80px; 
+  font-size: 18px;
   border: none;
   border-radius: 8px;
-  cursor: pointer;  
+  cursor: pointer;
 }
 button:hover{
   background-color: var(--principal);
 }
-/*imágen*/
-.arriba{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-.arriba img{
-    width: 160px; 
-    height: auto;
-    border-radius: 10px;
+input{
+  font-family: var(--font-principal);
+  background-color: var(--menu);
+  color: var(--letra);
 }
 footer{
+  background: transparent; 
   text-align: center;
   padding: 10px;
   font-size: 12px;

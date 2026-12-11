@@ -28,9 +28,8 @@ body{
     position: relative;
     overflow: hidden;
 }
-/* --- LO NUEVO, PARA LA ESTRUCTURA SEMÁNTICA --- */
 header{
-  background: transparent; /* ya no barra */
+  background: transparent; 
   padding: 0;
 }
 main{
@@ -38,16 +37,16 @@ main{
   display: flex;
   justify-content: center;
   align-items: center;
-   width: 100%;
+  width: 100%;
 }
 h1,h2{
   font-family: var(--font-titular); 
-  background-color: var(--menu); /* vuelve a tu h1 dentro del cuadrito */
+  background-color: var(--menu); 
   font-weight: 400;
-  border-radius: 10px; /* para que no se vea cuadrado feo dentro del cuadrito */
+  border-radius: 10px; 
 }
 footer{
-  background: transparent; /* ya no barra abajo */
+  background: transparent; 
   text-align: center;
   padding: 10px;
   font-size: 12px;
@@ -94,7 +93,7 @@ footer{
   color: var(--letra);
   width: 100%;
   padding: 12px 35px;
-  font-size: 12px;
+  font-size: 18px;
   border: none;
   border-radius: 8px;
   font-family: var(--font-principal);

@@ -33,15 +33,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes</title>
-    <link rel="stylesheet" href="abstyle.css" type="text/css">
+    <link rel="stylesheet" href="css/style3.css">
+    <link rel="stylesheet" href="css/abstyle.css" type="text/css">
+    <link rel="stylesheet" href="css/style4.css">
+    <script src="script.js" defer></script>
 </head>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Pacifico&display=swap" rel="stylesheet">
 <body>
+    <header class="header">
+        <nav>
+            <ul>
+                <li class="open_submenu">
+                    <a href="#">
+                        Páginas
+                        <i class="fa"></i>
+                    </a>
+                    <div class="submenu">
+                        <ul>
+                            <li><a href="menu.php">Bienvenida</a></li>
+                            <li><a href="reportes.php">Reportes</a></li>
+                            <li><a href="crud.php">Modificador</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
     <div class="contenedor">
-    <aside class="First-Head">  
+    <aside class="First-Head"style="margin-top: 80px;">
     <header class="titular"> 
     <h1>REPORTES</h1>
     </header>
@@ -140,19 +161,7 @@
         <button type = "submit" name = "promedio">Sacar Promedio</button>
     </form>
 </div>
-<div class="exit">
-    <form action="menu.php" method="POST">
-        <button type="submit">Regreso</button>
-    </form>
-</div>
-</div>
-</div>
 
-<div class="bar">
-</div>
-
-<div class="bar-two">
-</div>
 
 <script>
     window.addEventListener("load", () => {
@@ -164,6 +173,6 @@
       }
     });
   </script>
-
+  
 </body>
 </html>
