@@ -31,7 +31,7 @@ CREATE TABLE `quests` (
   `cate` enum('Productiva','No Productiva','No Categorizada') NOT NULL,
   `activa` tinyint DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,7 +40,7 @@ CREATE TABLE `quests` (
 
 LOCK TABLES `quests` WRITE;
 /*!40000 ALTER TABLE `quests` DISABLE KEYS */;
-INSERT INTO `quests` VALUES (1,'¿Cual es tu nombre?','','No Categorizada',1),(2,'¿Qué edad tienes?','[\"10 - 15 años\",\"16- 24 años\",\"25-40 años\"]','No Categorizada',1),(3,'¿Eres hombre o mujer','[\"Hombre\",\"Mujer\"]','No Categorizada',1),(4,'¿Qué nivel de estudios tienes?','[\"Nula,\"Primaria\",\"Secundaria\",\"Preparatoria\",\"Universidad\",\"Licenciatura\",\"Posgrado\"]','No Categorizada',1),(5,'¿Cuantas horas usas el celular al dia?','[\"2\",\"4\",\"6\",\"8]','No Productiva',1),(6,'¿Cuantas horas haces en Instagram al dia?','[\"1\",\"3\",\"5\",\"8]','No Productiva',1),(7,'¿Cuantas horas haces en Duolingo al dia?','[\"1\",\"3\",\"5\",\"8\"]','Productiva',1),(8,'¿Cuantas horas haces en Facebook al dia?','[\"1\",\"3\",\"5\",\"8\"]','No Productiva',1),(9,'¿Cuantas horas haces en GitHub al dia?','[\"1\",\"3\",\"5\",\"8\"]','Productiva',1),(10,'¿Cuantas horas haces en Tiktok al dia?','[\"1\",\"3\",\"5\",\"8\"]','No Productiva',1),(11,'¿Cuantas horas haces en Google al dia?','[\"1\",\"3\",\"5\",\"8\"]','Productiva',1),(12,'HOLA PE?','[\"Hi\",\"Hello\",\"Ciao\",\"Hola\"]','No Categorizada',0);
+INSERT INTO `quests` VALUES (1,'¿Cual es tu nombre?','','No Categorizada',1),(2,'¿Qué edad tienes?','[\"10 - 15 años\",\"16- 24 años\",\"25-40 años\"]','No Categorizada',1),(3,'¿Eres hombre o mujer','[\"Hombre\",\"Mujer\"]','No Categorizada',1),(4,'¿Qué nivel de estudios tienes?','[\"Nula,\"Primaria\",\"Secundaria\",\"Preparatoria\",\"Universidad\",\"Licenciatura\",\"Posgrado\"]','No Categorizada',1),(5,'¿Cuantas horas usas el celular al dia?','[\"2\",\"4\",\"6\",\"8]','No Productiva',1),(6,'¿Cuantas horas haces en Instagram al dia?','[\"0\",1\",\"3\",\"5\",\"8]','No Productiva',1),(7,'¿Cuantas horas haces en Duolingo al dia?','[\"0\",\"0\",\"1\",\"3\",\"5\",\"8\"]','Productiva',1),(8,'¿Cuantas horas haces en Facebook al dia?','[\"0\",\"1\",\"3\",\"5\",\"8\"]','No Productiva',1),(9,'¿Cuantas horas haces en GitHub al dia?','[\"0\",\"1\",\"3\",\"5\",\"8\"]','Productiva',1),(10,'¿Cuantas horas haces en Tiktok al dia?','[\"0\",\"1\",\"3\",\"5\",\"8\"]','No Productiva',1),(11,'¿Cuantas horas haces en Google al dia?','[\"0\",\"1\",\"3\",\"5\",\"8\"]','Productiva',1);
 /*!40000 ALTER TABLE `quests` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -107,4 +107,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-09 18:32:11
+-- Dump completed on 2026-12-10 19:37:15
