@@ -79,13 +79,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
                 }
 
                 //Mismo chequeo respecto a si la resousta solo tiene un caracter repetido
-                $checa = (string) $r;
+                /*$checa = (string) $r;
                 $yes = strlen(count_chars($checa, 3));
                 if($yes === 1){
                     mostrarMensajeTemporal("Los datos no son correctos, no repitas" , 3000);
                     $IDO=false;
                     break;
-                }
+                }*/
                 //En ambos casos anteriores, si entran al if se rompe el forech y por causa no se ejecuta la sentencia, dando un mensaje de error
                 $r = trim($r); //Ignorar los que vacios, si es que por alguna razon hay
                 if ($r === "") {
